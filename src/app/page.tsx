@@ -3,9 +3,10 @@ import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Cenik } from "@/components/cenik/Cenik";
 import { CourseTabs } from "@/components/CourseTabs";
+import { Prubeh } from "@/components/prubeh/Prubeh";
 import { LogoMark } from "@/components/Logo";
 import { SectionHeading } from "@/components/SectionHeading";
-import { dotazy, kontakt, prubeh, tym, vyhody } from "@/data/site";
+import { dotazy, kontakt, tym, vyhody } from "@/data/site";
 import pobocka from "../../public/pobocka.jpg";
 
 const tel = `tel:${kontakt.telefon.replace(/\s/g, "")}`;
@@ -69,28 +70,7 @@ export default function Home() {
       </section>
 
       {/* PRŮBĚH */}
-      <section id="prubeh" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <SectionHeading
-          kicker="Jak kurzy probíhají"
-          title="Pět kroků k řidičáku"
-          text="Celým kurzem vás provedeme krok za krokem. Nemusíte nic řešit sami."
-        />
-        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {prubeh.map((k, i) => (
-            <li
-              key={k.titulek}
-              className="group relative overflow-hidden rounded-3xl bg-white p-7 shadow-sm ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-xl"
-            >
-              <span className="font-display text-6xl font-bold text-signal/30 transition group-hover:text-signal">
-                0{i + 1}
-              </span>
-              <h3 className="mt-2 font-display text-2xl font-bold">{k.titulek}</h3>
-              <p className="mt-3 leading-relaxed text-ink/70">{k.text}</p>
-              <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-signal to-volt transition group-hover:scale-x-100" />
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Prubeh />
 
       {/* CENÍK */}
       <Cenik />

@@ -241,7 +241,7 @@ export const prubeh: { titulek: string; text: string; ikona: IkonaKroku }[] = [
     ikona: "nanecisto",
   },
   {
-    titulek: "Úspěšné absolvování zkoušky",
+    titulek: "Úspěšná zkouška",
     text: "Gratulujeme! S řidičákem v kapse a úsměvem na tváři se z vás stává sebevědomý řidič.",
     ikona: "ridicak",
   },
