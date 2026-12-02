@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Cenik } from "@/components/cenik/Cenik";
-import { CourseTabs } from "@/components/CourseTabs";
+import { PopisKurzu } from "@/components/popis/PopisKurzu";
 import { Prubeh } from "@/components/prubeh/Prubeh";
 import { LogoMark } from "@/components/Logo";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -76,14 +76,7 @@ export default function Home() {
       <Cenik />
 
       {/* POPIS KURZŮ */}
-      <section id="popis-kurzu" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <SectionHeading
-          kicker="Popis kurzů"
-          title="Co vás v kurzu čeká"
-          text="Podmínky, rozsah výcviku a co všechno budete smět řídit."
-        />
-        <CourseTabs />
-      </section>
+      <PopisKurzu />
 
       {/* TÝM */}
       <section id="nas-tym" className="bg-white">
@@ -207,7 +200,7 @@ export default function Home() {
           </div>
         </div>
         <iframe
-          title="Mapa – Autoškola Čtyřka, U náměstí 711, Dolní Břežany"
+          title="Mapa: Autoškola Čtyřka, U náměstí 711, Dolní Břežany"
           src={kontakt.mapaEmbed}
           className="h-80 w-full border-0 grayscale-[0.4]"
           loading="lazy"

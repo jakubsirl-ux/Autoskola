@@ -126,8 +126,8 @@ export const doplnky: { skupina: string; polozky: Doplnek[] }[] = [
     skupina: "Zkoušky",
     polozky: [
       { nazev: "Úřední poplatek k závěrečné zkoušce", cena: "700 Kč" },
-      { nazev: "Opakovaná zkouška – test", cena: "1 000 Kč", pozn: "Za každý další pokus" },
-      { nazev: "Opakovaná zkouška – jízda", cena: "1 000 Kč", pozn: "Za každý další pokus" },
+      { nazev: "Opakovaný test", cena: "1 000 Kč", pozn: "Za každý další pokus" },
+      { nazev: "Opakovaná jízda", cena: "1 000 Kč", pozn: "Za každý další pokus" },
     ],
   },
   {
@@ -153,13 +153,13 @@ export const popisyKurzu: PopisKurzu[] = [
     zalozka: "Skupina B",
     nadpis: "Řidičské oprávnění skupiny B",
     odstavce: [
-      "Základní věková hranice je 18 let. Od 17 let se můžete přihlásit v režimu L17 s mentorem – výcvik pak může začít až o 18 měsíců dřív. K přihlášce potřebujete posudek o zdravotní způsobilosti od praktického lékaře.",
+      "Základní věková hranice je 18 let. Od 17 let se můžete přihlásit v režimu L17 s mentorem. Výcvik pak může začít až o 18 měsíců dřív. K přihlášce potřebujete posudek o zdravotní způsobilosti od praktického lékaře.",
       "Výcvik zahrnuje teorii (pravidla provozu, zdravověda, základy údržby vozidla) a zákonné minimum 28 jízd po 45 minutách. Zkouška se skládá z testu na počítači (eTesty) a praktické jízdy se zkušebním komisařem.",
     ],
     body: [
       "Osobní auta a dodávky do 3 500 kg a 8 míst pro cestující",
       "Přívěs do 750 kg",
-      "Bonus: skupina AM – skútry s automatem do 125 ccm",
+      "Bonus: skupina AM, tedy skútry s automatem do 125 ccm",
     ],
   },
   {
@@ -168,7 +168,7 @@ export const popisyKurzu: PopisKurzu[] = [
     nadpis: "Rychlý kurz skupiny B",
     odstavce: [
       "Intenzivní tempo pro ty, kdo potřebují řidičák rychle. Jezdíte 3× týdně a k tomu o víkendu, absolvujete 28 hodin jízd a kompletní teorii.",
-      "Rozsah výcviku zůstává stejný jako u klasického kurzu – zrychlení je jen v hustotě lekcí, ne ve zkratkách.",
+      "Rozsah výcviku zůstává stejný jako u klasického kurzu. Zrychlení je jen v hustotě lekcí, ne ve zkratkách.",
     ],
   },
   {
@@ -176,7 +176,7 @@ export const popisyKurzu: PopisKurzu[] = [
     zalozka: "VIP kurz",
     nadpis: "VIP kurz skupiny B",
     odstavce: [
-      "Maximální pohodlí a nejrychlejší tempo – jízdy 4× týdně včetně víkendu, plánované podle vás.",
+      "Maximální pohodlí a nejrychlejší tempo: jízdy 4× týdně včetně víkendu, plánované podle vás.",
     ],
     body: ["Vyzvednutí a odvezení domů, do práce nebo do školy", "Termíny i večer a o víkendu"],
   },
@@ -185,7 +185,7 @@ export const popisyKurzu: PopisKurzu[] = [
     zalozka: "B Automat",
     nadpis: "Kurz B Automat",
     odstavce: [
-      "Celý výcvik probíhá na autě s automatickou převodovkou. Do řidičského průkazu se zapisuje harmonizační kód 78 – oprávnění platí jen pro vozidla s automatem.",
+      "Celý výcvik probíhá na autě s automatickou převodovkou. Do řidičského průkazu se zapisuje harmonizační kód 78, oprávnění tedy platí jen pro vozidla s automatem.",
     ],
   },
   {
@@ -203,7 +203,7 @@ export const popisyKurzu: PopisKurzu[] = [
     nadpis: "Kondiční jízdy",
     odstavce: [
       "Pro řidiče, kteří dlouho neřídili nebo si za volantem nevěří. Jezdíme v autě s dvojitými pedály, takže je instruktor vždy připravený zasáhnout.",
-      "Zaměření si vybíráte sami – parkování, vaše každodenní trasa, jízda po dálnici.",
+      "Zaměření si vybíráte sami: parkování, vaše každodenní trasa, jízda po dálnici.",
     ],
   },
   {
@@ -289,7 +289,7 @@ export const dotazy = [
   {
     otazka: "Jak probíhá závěrečná zkouška?",
     odpoved:
-      "Skládá se z testu na počítači a praktické jízdy se zkušebním komisařem. Když se nepovede, domluvíme opravný termín – obvykle co nejdřív podle kapacity úřadu.",
+      "Skládá se z testu na počítači a praktické jízdy se zkušebním komisařem. Když se nepovede, domluvíme opravný termín, obvykle co nejdřív podle kapacity úřadu.",
   },
   {
     otazka: "Kolik stojí zkouška a případné opravy?",

@@ -5,7 +5,7 @@ import { kontakt } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Přihlásit se",
-  description: "Jak se přihlásit do Autoškoly Čtyřka – krok za krokem, žádost ke stažení a kontakt.",
+  description: "Jak se přihlásit do Autoškoly Čtyřka: krok za krokem, žádost ke stažení a kontakt.",
 };
 
 const tel = `tel:${kontakt.telefon.replace(/\s/g, "")}`;
@@ -32,7 +32,7 @@ const kroky = [
   },
   {
     titulek: "Uhraďte kurzovné",
-    text: "Po domluvě podmínek zaplatíte kurz – na splátky je to možné po dohodě. A můžete vyrazit!",
+    text: "Po domluvě podmínek zaplatíte kurz, po dohodě i na splátky. A můžete vyrazit!",
   },
 ];
 

@@ -54,7 +54,7 @@ export function Cenik() {
           dark
           kicker="Ceník a služby"
           title="Vyberte si kurz, který vám sedne"
-          text="Zvolte tempo, které vám vyhovuje – ručička ukazuje počet jízd týdně."
+          text="Zvolte tempo, které vám vyhovuje. Ručička ukazuje počet jízd týdně."
         />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-3">

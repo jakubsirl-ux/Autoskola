@@ -17,7 +17,7 @@ const chakra = Chakra_Petch({
 
 export const metadata: Metadata = {
   title: {
-    default: "Autoškola Čtyřka – Dolní Břežany",
+    default: "Autoškola Čtyřka, Dolní Břežany",
     template: "%s | Autoškola Čtyřka",
   },
   description:
