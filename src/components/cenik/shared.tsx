@@ -88,35 +88,3 @@ export function DoplnkyRozbalovaci({
     </details>
   );
 }
-
-/** Každá skupina doplňků jako samostatný rozbalovací řádek */
-export function DoplnkySkupinyAkordeon({ tone = "dark" }: { tone?: "dark" | "light" }) {
-  const dark = tone === "dark";
-  return (
-    <div className="space-y-3">
-      {doplnky.map((g) => (
-        <details
-          key={g.skupina}
-          className={`group rounded-2xl px-6 ${
-            dark ? "bg-white/5 ring-1 ring-white/10 open:bg-white/10" : "bg-white shadow-sm ring-1 ring-ink/5"
-          }`}
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5">
-            <span className="font-display text-lg font-bold">
-              {g.skupina}
-              <span className={`ml-2 text-sm font-normal ${dark ? "text-white/50" : "text-ink/50"}`}>
-                {g.polozky.length} položky
-              </span>
-            </span>
-            <Plus className={dark ? "bg-white/10 text-volt" : "bg-cream text-signal group-open:bg-signal group-open:text-white"} />
-          </summary>
-          <div className="pb-3">
-            <DoplnkyRadky polozky={g.polozky} tone={tone} />
-          </div>
-        </details>
-      ))}
-    </div>
-  );
-}
-
-export const introText = "Ceny zahrnují teorii, praktické jízdy i výcvik.";

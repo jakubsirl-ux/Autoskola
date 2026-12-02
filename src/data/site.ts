@@ -95,11 +95,6 @@ export const kurzy: Kurz[] = [
   },
 ];
 
-/** Štítky kurzu (věk, frekvence, obsah) pro zobrazení v kartách */
-export function stitky(k: Kurz): string[] {
-  return [k.vek, k.frekvence, ...(k.obsah ?? [])].filter(Boolean) as string[];
-}
-
 export type Doplnek = {
   nazev: string;
   cena: string;

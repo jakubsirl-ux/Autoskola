@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
+import { Cenik } from "@/components/cenik/Cenik";
 import { CourseTabs } from "@/components/CourseTabs";
 import { LogoMark } from "@/components/Logo";
 import { SectionHeading } from "@/components/SectionHeading";
-import { dotazy, kontakt, kurzy, prubeh, stitky, tym, vyhody } from "@/data/site";
+import { dotazy, kontakt, prubeh, tym, vyhody } from "@/data/site";
 import pobocka from "../../public/pobocka.jpg";
 
 const tel = `tel:${kontakt.telefon.replace(/\s/g, "")}`;
@@ -92,56 +93,7 @@ export default function Home() {
       </section>
 
       {/* CENÍK */}
-      <section id="cenik" className="bg-ink text-white">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-          <SectionHeading
-            dark
-            kicker="Ceník a služby"
-            title="Vyberte si kurz, který vám sedne"
-            text="Ceny zahrnují teorii, praktické jízdy i výcvik."
-          />
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {kurzy.map((k) => (
-              <article
-                key={k.id}
-                className="group flex flex-col rounded-3xl bg-ink-soft p-7 ring-1 ring-white/10 transition hover:ring-volt/60"
-              >
-                <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                  {stitky(k).map((s) => (
-                    <span key={s} className="rounded-full bg-white/10 px-3 py-1">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <h3 className="mt-5 font-display text-2xl font-bold">{k.nazev}</h3>
-                <p className="mt-2 flex-1 text-white/65">{k.kratce}</p>
-                <p className="mt-6 font-display text-4xl font-bold text-volt">
-                  {k.cena}
-                  {k.jednotka && <span className="ml-1 text-lg text-white/60">{k.jednotka}</span>}
-                </p>
-                <div className="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
-                  <Link
-                    href="/prihlasit-se"
-                    className="skew-shape bg-volt px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-volt-bright"
-                  >
-                    Přihlásit se
-                  </Link>
-                  <a
-                    href={`#popis-${k.id}`}
-                    className="px-3 py-2.5 text-sm font-semibold text-white/70 transition hover:text-white"
-                  >
-                    Detail kurzu →
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="mt-8 text-sm text-white/50">
-            Úřední poplatek k závěrečné zkoušce je 700 Kč. Opakovaný test i jízda 1 000 Kč za pokus.
-            Lékařský posudek se hradí zvlášť.
-          </p>
-        </div>
-      </section>
+      <Cenik />
 
       {/* POPIS KURZŮ */}
       <section id="popis-kurzu" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
