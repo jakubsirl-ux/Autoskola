@@ -4,7 +4,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { CourseTabs } from "@/components/CourseTabs";
 import { LogoMark } from "@/components/Logo";
 import { SectionHeading } from "@/components/SectionHeading";
-import { dotazy, kontakt, kurzy, prubeh, tym, vyhody } from "@/data/site";
+import { dotazy, kontakt, kurzy, prubeh, stitky, tym, vyhody } from "@/data/site";
 import pobocka from "../../public/pobocka.jpg";
 
 const tel = `tel:${kontakt.telefon.replace(/\s/g, "")}`;
@@ -98,7 +98,7 @@ export default function Home() {
             dark
             kicker="Ceník a služby"
             title="Vyberte si kurz, který vám sedne"
-            text="Ceny zahrnují teorii, praktické jízdy i výcvik. Platit se dá i na splátky."
+            text="Ceny zahrnují teorii, praktické jízdy i výcvik."
           />
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {kurzy.map((k) => (
@@ -107,8 +107,11 @@ export default function Home() {
                 className="group flex flex-col rounded-3xl bg-ink-soft p-7 ring-1 ring-white/10 transition hover:ring-volt/60"
               >
                 <div className="flex flex-wrap gap-2 text-xs font-semibold">
-                  <span className="rounded-full bg-white/10 px-3 py-1">{k.vek}</span>
-                  {k.delka && <span className="rounded-full bg-white/10 px-3 py-1">{k.delka}</span>}
+                  {stitky(k).map((s) => (
+                    <span key={s} className="rounded-full bg-white/10 px-3 py-1">
+                      {s}
+                    </span>
+                  ))}
                 </div>
                 <h3 className="mt-5 font-display text-2xl font-bold">{k.nazev}</h3>
                 <p className="mt-2 flex-1 text-white/65">{k.kratce}</p>
@@ -134,8 +137,8 @@ export default function Home() {
             ))}
           </div>
           <p className="mt-8 text-sm text-white/50">
-            Správní poplatek za první zkoušku je 700 Kč (hradí se magistrátu). Opakovaný test 100
-            Kč, opakovaná jízda 400 Kč. Lékařský posudek a jízdy navíc se hradí zvlášť.
+            Úřední poplatek k závěrečné zkoušce je 700 Kč. Opakovaný test i jízda 1 000 Kč za pokus.
+            Lékařský posudek se hradí zvlášť.
           </p>
         </div>
       </section>

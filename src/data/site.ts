@@ -28,62 +28,122 @@ export type Kurz = {
   kratce: string;
   cena: string;
   jednotka?: string;
-  delka?: string;
-  vek: string;
-  overit?: boolean;
+  skupina: "B" | "dalsi";
+  vek?: string;
+  frekvence?: string;
+  /** počet jízd týdně – pro vizuální porovnání kurzů B */
+  jizdyTydne?: number;
+  obsah?: string[];
+  pozn?: string;
 };
 
 export const kurzy: Kurz[] = [
   {
     id: "b",
-    nazev: "Skupina B – manuál",
-    kratce: "Klasický kurz na osobní auto s manuální převodovkou.",
-    cena: "25 000 Kč",
-    delka: "cca 3 měsíce",
+    nazev: "Standardní kurz B",
+    kratce: "Klasický kurz v klidném tempu, jízdy jednou týdně.",
+    cena: "25 990 Kč",
+    skupina: "B",
     vek: "od 17 let",
-  },
-  {
-    id: "automat",
-    nazev: "Skupina B – automat",
-    kratce: "Výcvik jen na autě s automatickou převodovkou.",
-    cena: "28 000 Kč",
-    delka: "cca 3 měsíce",
-    vek: "od 17 let",
+    frekvence: "1× týdně, bez víkendu",
+    jizdyTydne: 1,
   },
   {
     id: "express",
-    nazev: "B Express",
-    kratce: "Zrychlený kurz, ke zkoušce během pár týdnů.",
-    cena: "35 000 Kč",
-    delka: "cca 1 měsíc",
+    nazev: "Rychlý kurz B",
+    kratce: "Zrychlené tempo pro ty, kdo potřebují řidičák dřív.",
+    cena: "33 990 Kč",
+    skupina: "B",
     vek: "od 17 let",
+    frekvence: "3× týdně + víkend",
+    jizdyTydne: 3,
   },
   {
     id: "vip",
-    nazev: "B VIP",
-    kratce: "Vyzvednutí kdekoliv, večery i víkendy, prémiový přístup.",
-    cena: "40 000 Kč",
+    nazev: "VIP kurz B",
+    kratce: "Nejrychlejší tempo, vyzvednutí kdekoliv a maximální flexibilita.",
+    cena: "39 990 Kč",
+    skupina: "B",
     vek: "od 17 let",
+    frekvence: "4× týdně vč. víkendu",
+    jizdyTydne: 4,
+  },
+  {
+    id: "skoleni",
+    nazev: "Školení začínajících řidičů",
+    kratce: "Teorie, jízdy a společné vyhodnocení pro čerstvé řidiče.",
+    cena: "14 990 Kč",
+    skupina: "dalsi",
+    obsah: ["1 h teorie", "3 h jízdy", "1 h vyhodnocení"],
   },
   {
     id: "be",
     nazev: "Skupina B+E",
     kratce: "Řidičák na přívěs nad 750 kg pro držitele skupiny B.",
-    cena: "12 000 Kč",
-    delka: "cca 1 měsíc",
+    cena: "12 990 Kč",
+    skupina: "dalsi",
     vek: "od 18 let",
-    overit: true,
   },
   {
     id: "kondicni",
     nazev: "Kondiční jízdy",
     kratce: "Individuální lekce pro rozježdění bez stresu.",
-    cena: "800 Kč",
+    cena: "990 Kč",
     jednotka: "/ 45 min",
-    vek: "od 18 let",
+    skupina: "dalsi",
+    pozn: "V rámci kurzu 790 Kč / 45 min",
   },
 ];
 
+/** Štítky kurzu (věk, frekvence, obsah) pro zobrazení v kartách */
+export function stitky(k: Kurz): string[] {
+  return [k.vek, k.frekvence, ...(k.obsah ?? [])].filter(Boolean) as string[];
+}
+
+export type Doplnek = {
+  nazev: string;
+  cena: string;
+  pozn?: string;
+  /** zobrazit jako příplatek „+“ */
+  plus?: boolean;
+  /** převzato ze vzorového screenshotu – ověřit s autoškolou */
+  overit?: boolean;
+};
+
+export const doplnky: { skupina: string; polozky: Doplnek[] }[] = [
+  {
+    skupina: "Příplatky ke kurzu",
+    polozky: [
+      { nazev: "Kurz s automatickou převodovkou", cena: "4 990 Kč", plus: true, pozn: "O tuto částku se navýší cena zvoleného kurzu", overit: true },
+      { nazev: "Výuka a výcvik v anglickém jazyce", cena: "5 990 Kč", plus: true, pozn: "O tuto částku se navýší cena zvoleného kurzu" },
+      { nazev: "Kondiční jízda v rámci kurzu", cena: "790 Kč", pozn: "45 minut" },
+    ],
+  },
+  {
+    skupina: "Služby",
+    polozky: [
+      { nazev: "Převod z jiné autoškoly", cena: "6 990 Kč", pozn: "V ceně je zahrnuta jedna vyučovací hodina" },
+      { nazev: "Vrácení řidičského průkazu", cena: "10 990 Kč", pozn: "Pro skupinu B, každá další skupina +4 990 Kč" },
+      { nazev: "Rozložení platby na dvě splátky", cena: "1 000 Kč", overit: true },
+    ],
+  },
+  {
+    skupina: "Zkoušky",
+    polozky: [
+      { nazev: "Úřední poplatek k závěrečné zkoušce", cena: "700 Kč" },
+      { nazev: "Opakovaná zkouška – test", cena: "1 000 Kč", pozn: "Za každý další pokus" },
+      { nazev: "Opakovaná zkouška – jízda", cena: "1 000 Kč", pozn: "Za každý další pokus" },
+    ],
+  },
+  {
+    skupina: "Storno a zrušení",
+    polozky: [
+      { nazev: "Storno poplatek", cena: "3 000 Kč", pozn: "V případě přerušení kurzu ze strany žáka", overit: true },
+      { nazev: "Zrušení domluvené jízdy", cena: "1 000 Kč", pozn: "24 hodin předem a méně. Neplatí při akutních zdravotních obtížích s omluvenkou od lékaře.", overit: true },
+      { nazev: "Zrušená či neomluvená zkouška", cena: "1 000 Kč", pozn: "48 hodin předem a méně. Neplatí při akutních zdravotních obtížích s omluvenkou od lékaře.", overit: true },
+    ],
+  },
+];
 export type PopisKurzu = {
   id: string;
   zalozka: string;
@@ -109,19 +169,19 @@ export const popisyKurzu: PopisKurzu[] = [
   },
   {
     id: "express",
-    zalozka: "B Express",
-    nadpis: "Zrychlený kurz B Express",
+    zalozka: "Rychlý kurz",
+    nadpis: "Rychlý kurz skupiny B",
     odstavce: [
-      "Intenzivní tempo pro ty, kdo potřebují řidičák rychle. Absolvujete 28 hodin jízd a kompletní teorii a ke zkoušce můžete jít během několika týdnů.",
+      "Intenzivní tempo pro ty, kdo potřebují řidičák rychle. Jezdíte 3× týdně a k tomu o víkendu, absolvujete 28 hodin jízd a kompletní teorii.",
       "Rozsah výcviku zůstává stejný jako u klasického kurzu – zrychlení je jen v hustotě lekcí, ne ve zkratkách.",
     ],
   },
   {
     id: "vip",
-    zalozka: "B VIP",
-    nadpis: "Kurz B VIP",
+    zalozka: "VIP kurz",
+    nadpis: "VIP kurz skupiny B",
     odstavce: [
-      "Maximální pohodlí a flexibilita. Jízdy plánujeme podle vás, včetně večerů a víkendů.",
+      "Maximální pohodlí a nejrychlejší tempo – jízdy 4× týdně včetně víkendu, plánované podle vás.",
     ],
     body: ["Vyzvednutí a odvezení domů, do práce nebo do školy", "Termíny i večer a o víkendu"],
   },
@@ -151,6 +211,15 @@ export const popisyKurzu: PopisKurzu[] = [
       "Zaměření si vybíráte sami – parkování, vaše každodenní trasa, jízda po dálnici.",
     ],
   },
+  {
+    id: "skoleni",
+    zalozka: "Školení řidičů",
+    nadpis: "Školení začínajících řidičů",
+    odstavce: [
+      "Krátké školení pro čerstvé řidiče, kteří chtějí získat jistotu v běžném provozu.",
+    ],
+    body: ["1 hodina teorie", "3 hodiny jízdy s instruktorem", "1 hodina společného vyhodnocení"],
+  },
 ];
 
 export const prubeh = [
@@ -174,7 +243,7 @@ export const prubeh = [
 
 export const vyhody = [
   "Výběr instruktora",
-  "Platba na splátky po domluvě",
+  "Platba ve dvou splátkách",
   "Nová moderní učebna",
   "Přestup z jiné autoškoly",
 ];
@@ -202,7 +271,7 @@ export const dotazy = [
     odpoved:
       "Teorie, praktické jízdy a výcvik. Správní poplatky, lékařský posudek a případné jízdy navíc se obvykle hradí zvlášť.",
   },
-  { otazka: "Dá se platit na splátky?", odpoved: "Ano, po vzájemné domluvě." },
+  { otazka: "Dá se platit na splátky?", odpoved: "Ano, platbu lze rozložit na dvě splátky (poplatek 1 000 Kč)." },
   {
     otazka: "Vrací se peníze, když kurz nedokončím?",
     odpoved: "Záleží na tom, v jaké fázi kurz ukončíte, a na podmínkách. Rádi vám vše vysvětlíme.",
@@ -220,7 +289,7 @@ export const dotazy = [
   {
     otazka: "Kolik stojí zkouška a případné opravy?",
     odpoved:
-      "První zkouška stojí 700 Kč (platí se magistrátu). Opakovaný test 100 Kč, opakovaná jízda 400 Kč.",
+      "Úřední poplatek k závěrečné zkoušce je 700 Kč. Každý další pokus stojí 1 000 Kč za test i za jízdu.",
   },
   {
     otazka: "Kde sídlíte a kde probíhá teorie?",
@@ -234,7 +303,7 @@ export const dotazy = [
   {
     otazka: "Můžu k vám přestoupit z jiné autoškoly?",
     odpoved:
-      "Ano. Stačí, když vám původní autoškola vystaví potvrzení o odučených hodinách a lekcích.",
+      "Ano. Stačí, když vám původní autoškola vystaví potvrzení o odučených hodinách a lekcích. Převod stojí 6 990 Kč a v ceně je jedna vyučovací hodina.",
   },
   {
     otazka: "Jezdíte i o víkendech nebo večer?",
