@@ -72,10 +72,10 @@ export default function Home() {
       <section id="prubeh" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <SectionHeading
           kicker="Jak kurzy probíhají"
-          title="Čtyři kroky k řidičáku"
-          text="Celý kurz vás provedeme krok za krokem. Nemusíte nic řešit sami."
+          title="Pět kroků k řidičáku"
+          text="Celým kurzem vás provedeme krok za krokem. Nemusíte nic řešit sami."
         />
-        <ol className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {prubeh.map((k, i) => (
             <li
               key={k.titulek}

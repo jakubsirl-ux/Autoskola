@@ -217,25 +217,35 @@ export const popisyKurzu: PopisKurzu[] = [
   },
 ];
 
-export const prubeh = [
+export type IkonaKroku = "prihlaska" | "teorie" | "jizdy" | "nanecisto" | "ridicak";
+
+export const prubeh: { titulek: string; text: string; ikona: IkonaKroku }[] = [
   {
-    titulek: "Přihláška",
-    text: "Vyberete si kurz, vyplníte žádost o přijetí a od praktického lékaře si vyzvednete posudek.",
+    titulek: "Podání přihlášky",
+    text: "Vyplňte formuláře, zastavte se u lékaře a společně vybereme ten nejlepší kurz pro vás.",
+    ikona: "prihlaska",
   },
   {
-    titulek: "Teorie",
-    text: "Pravidla provozu, zdravověda a údržba vozidla v nové moderní učebně v Dolních Břežanech.",
+    titulek: "Teoretická výuka",
+    text: "Ovládněte pravidla silničního provozu snadno a srozumitelně v naší moderní učebně.",
+    ikona: "teorie",
   },
   {
-    titulek: "Jízdy",
-    text: "Minimálně 28 jízd po 45 minutách s trpělivým instruktorem. Termíny plánujeme individuálně.",
+    titulek: "Praktické jízdy",
+    text: "Usedněte za volant a pod dohledem trpělivého instruktora získejte jistotu v každé zatáčce.",
+    ikona: "jizdy",
   },
   {
-    titulek: "Zkouška",
-    text: "Test na počítači a praktická jízda s komisařem. Pak už jen převezmete řidičák.",
+    titulek: "Zkouška nanečisto",
+    text: "Vyzkoušejte si testy i jízdu v klidu nanečisto, abyste ke zkoušce šli bez zbytečných nervů.",
+    ikona: "nanecisto",
+  },
+  {
+    titulek: "Úspěšné absolvování zkoušky",
+    text: "Gratulujeme! S řidičákem v kapse a úsměvem na tváři se z vás stává sebevědomý řidič.",
+    ikona: "ridicak",
   },
 ];
-
 export const vyhody = [
   "Výběr instruktora",
   "Platba ve dvou splátkách",
