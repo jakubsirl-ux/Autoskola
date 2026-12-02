@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { K1, K2, K3, K4, K5 } from "@/components/popis/Varianty";
+import { K1A, K1B, K1C } from "@/components/popis/VariantyK1";
 
 // Pracovní stránka pro výběr designu sekce „Co vás v kurzu čeká“. Po výběru smazat.
 export const metadata: Metadata = {
@@ -8,11 +8,9 @@ export const metadata: Metadata = {
 };
 
 const varianty = [
-  { nazev: "Záložky a shrnutí", popis: "Červené záložky nahoře, vlevo popis kurzu, vpravo „V kostce“ s věkem, jízdami, cenou a tlačítkem.", el: <K1 /> },
-  { nazev: "Rozbalovací seznam", popis: "Nadpis vlevo, vpravo kurzy pod sebou s cenou – kliknutím se rozbalí detail.", el: <K2 /> },
-  { nazev: "Karty na kliknutí", popis: "Šedé pozadí, mřížka karet. Kliknutím se karta zbarví do červena a ukáže podrobnosti.", el: <K3 /> },
-  { nazev: "Článek s obsahem", popis: "Všechny kurzy pod sebou jako článek, vlevo obsah, který při posouvání zůstává na místě.", el: <K4 /> },
-  { nazev: "Srovnávací tabulka", popis: "Šedé pozadí, tabulka porovná kurzy B, další kurzy jsou v kartách pod ní.", el: <K5 /> },
+  { nazev: "1A – Tmavé shrnutí", popis: "Zkosené záložky, bílý panel s červenou hranou a zkoseným rohem, vpravo tmavý blok s limetkovou cenou.", el: <K1A /> },
+  { nazev: "1B – Lišta s čísly", popis: "Tmavá lišta s očíslovanými kurzy a limetkovým výběrem, vpravo červený blok s cenou.", el: <K1B /> },
+  { nazev: "1C – Podtržené záložky", popis: "Záložky jako nadpisy se zkoseným podtržením, vpravo karta se zkosenými rohy a tmavým rámem.", el: <K1C /> },
 ];
 
 export default function NavrhyPopisu() {
@@ -21,9 +19,7 @@ export default function NavrhyPopisu() {
       {varianty.map((v, i) => (
         <div key={v.nazev} id={`varianta-${i + 1}`}>
           <div className="border-y-4 border-volt bg-ink px-5 py-5 text-center text-white">
-            <p className="font-display text-2xl font-bold">
-              Varianta {i + 1} – {v.nazev}
-            </p>
+            <p className="font-display text-2xl font-bold">Varianta {v.nazev}</p>
             <p className="mt-1 text-white/60">{v.popis}</p>
           </div>
           {v.el}
