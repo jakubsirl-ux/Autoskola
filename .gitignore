@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# podklady od klienta (zdrojové soubory, ne souèást webu)
+/podklady/

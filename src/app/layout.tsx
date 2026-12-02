@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Chakra_Petch, Geist } from "next/font/google";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -7,23 +9,29 @@ const geistSans = Geist({
   subsets: ["latin", "latin-ext"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const chakra = Chakra_Petch({
+  variable: "--font-chakra",
   subsets: ["latin", "latin-ext"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Autoškola Čtyřka",
-  description: "Autoškola Čtyřka – výcvik řidičů a kurzy řidičského oprávnění.",
+  title: {
+    default: "Autoškola Čtyřka – Dolní Břežany",
+    template: "%s | Autoškola Čtyřka",
+  },
+  description:
+    "Rodinná autoškola v Dolních Břežanech. Řidičák skupiny B, automat, zrychlený kurz, B+E i kondiční jízdy s trpělivými instruktory.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="cs"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="cs" className={`${geistSans.variable} ${chakra.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col">
+        <Header />
+        <main className="flex-1">{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }
