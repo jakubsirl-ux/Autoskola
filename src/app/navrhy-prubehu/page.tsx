@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { P1, P2, P3, P4 } from "@/components/prubeh/Varianty";
-import { P5 } from "@/components/prubeh/VariantaKlient";
+import { P2, P3 } from "@/components/prubeh/Varianty";
+import { P2Bila, P3Bila } from "@/components/prubeh/VariantySvetle";
 
 // Pracovní stránka pro výběr designu sekce „Jak kurzy probíhají“. Po výběru smazat.
 export const metadata: Metadata = {
@@ -9,23 +9,24 @@ export const metadata: Metadata = {
 };
 
 const varianty = [
-  { nazev: "Klikatá silnice", popis: "Nejblíž originálu – kroky vlevo, vpravo červená silnice s ikonami.", el: <P1 /> },
-  { nazev: "Vodorovná silnice", popis: "Kroky vedle sebe na jedné silnici, ikony jako zastávky. Na mobilu pod sebou.", el: <P2 /> },
-  { nazev: "Svislá cesta", popis: "Silnice vede středem dolů, kroky se střídají vlevo a vpravo.", el: <P3 /> },
-  { nazev: "Karty s postupem", popis: "Pět karet s ikonou a ukazatelem, kolik cesty už máte za sebou.", el: <P4 /> },
-  { nazev: "Interaktivní průvodce", popis: "Návštěvník si kroky proklikává, poslední krok vede rovnou na přihlášku.", el: <P5 /> },
+  { id: "2A", nazev: "Vodorovná silnice – bílá, červená silnice", popis: "Bílé pozadí, červená silnice, ikony v bílých kolečkách s červeným okrajem.", el: <P2Bila silnice="cervena" /> },
+  { id: "2B", nazev: "Vodorovná silnice – bílá, asfalt", popis: "Bílé pozadí, tmavá asfaltová silnice, červené ikony.", el: <P2Bila silnice="asfalt" /> },
+  { id: "3A", nazev: "Svislá cesta – bílá, červená silnice", popis: "Bílé pozadí, červená silnice středem, kroky v béžových kartách.", el: <P3Bila silnice="cervena" /> },
+  { id: "3B", nazev: "Svislá cesta – bílá, asfalt", popis: "Bílé pozadí, tmavá asfaltová silnice, limetkové ikony.", el: <P3Bila silnice="asfalt" /> },
+  { id: "2", nazev: "Vodorovná silnice – původní tmavá", popis: "Pro srovnání.", el: <P2 /> },
+  { id: "3", nazev: "Svislá cesta – původní tmavá", popis: "Pro srovnání.", el: <P3 /> },
 ];
 
 export default function NavrhyPrubehu() {
   return (
     <div className="bg-ink pt-18">
-      {varianty.map((v, i) => (
-        <div key={v.nazev} id={`varianta-${i + 1}`}>
-          <div className="border-y-4 border-volt bg-white px-5 py-5 text-center">
-            <p className="font-display text-2xl font-bold text-ink">
-              Varianta {i + 1} – {v.nazev}
+      {varianty.map((v) => (
+        <div key={v.id} id={`varianta-${v.id}`}>
+          <div className="border-y-4 border-volt bg-ink px-5 py-5 text-center text-white">
+            <p className="font-display text-2xl font-bold">
+              Varianta {v.id} – {v.nazev}
             </p>
-            <p className="mt-1 text-ink/60">{v.popis}</p>
+            <p className="mt-1 text-white/60">{v.popis}</p>
           </div>
           {v.el}
         </div>
