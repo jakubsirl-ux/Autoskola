@@ -5,9 +5,6 @@ import { SectionHeading } from "../SectionHeading";
 import pobocka from "../../../public/pobocka.jpg";
 
 const tel = (t: string) => `tel:${t.replace(/\s/g, "")}`;
-const kicker = "Napište nám";
-const title = "Kde nás najdete";
-const text = "Zastavte se u nás na pobočce, zavolejte, nebo nám napište.";
 
 function Mapa({ className = "" }: { className?: string }) {
   return (
@@ -51,9 +48,14 @@ function Udaje() {
 }
 
 /** Sekce „Kde nás najdete“: tmavě červený přechod jako v úvodu, vlevo fotka a údaje, vpravo formulář, dole mapa */
-export function Kontakt() {
+export function Kontakt({
+  id = "kontakt",
+  kicker = "Napište nám",
+  title = "Kde nás najdete",
+  text = "Zastavte se u nás na pobočce, zavolejte, nebo nám napište.",
+}: { id?: string; kicker?: string; title?: string; text?: string }) {
   return (
-    <section id="kontakt" className="bg-glow text-white">
+    <section id={id} className="bg-glow text-white">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr]">
           <div className="flex flex-col">
