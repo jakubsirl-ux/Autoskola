@@ -1,13 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Cenik } from "@/components/cenik/Cenik";
 import { Dotazy } from "@/components/dotazy/Dotazy";
 import { PopisKurzu } from "@/components/popis/PopisKurzu";
 import { Prubeh } from "@/components/prubeh/Prubeh";
+import { Uvod } from "@/components/uvod/Uvod";
 import { LogoMark } from "@/components/Logo";
 import { SectionHeading } from "@/components/SectionHeading";
-import { kontakt, tym, vyhody } from "@/data/site";
+import { kontakt, tym } from "@/data/site";
 import pobocka from "../../public/pobocka.jpg";
 
 const tel = `tel:${kontakt.telefon.replace(/\s/g, "")}`;
@@ -16,59 +16,7 @@ export default function Home() {
   return (
     <>
       {/* ÚVOD */}
-      <section className="bg-glow relative overflow-hidden text-white">
-        <LogoMark className="pointer-events-none absolute -right-24 top-24 w-[42rem] max-w-none text-volt opacity-[0.07] lg:hidden" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pb-28 lg:pt-40">
-          <div>
-            <p className="skew-shape inline-block bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur">
-              Rodinná autoškola · Dolní Břežany
-            </p>
-            <h1 className="mt-6 font-display text-5xl font-bold leading-[1.02] sm:text-7xl">
-              Zařaďte s&nbsp;námi <span className="text-volt">správnou rychlost.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
-              Trpěliví instruktoři, klidná atmosféra a příprava, po které budete za volantem
-              opravdu jistí. Od přihlášky až po řidičák.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Link
-                href="/prihlasit-se"
-                className="skew-shape bg-volt px-8 py-4 text-lg font-bold text-ink transition hover:bg-volt-bright"
-              >
-                Přihlásit se do kurzu
-              </Link>
-              <Link
-                href="#cenik"
-                className="skew-shape bg-white/10 px-8 py-4 text-lg font-semibold text-white backdrop-blur transition hover:bg-white/20"
-              >
-                Ceník kurzů
-              </Link>
-            </div>
-          </div>
-
-          <div className="relative hidden lg:block">
-            <div className="absolute inset-0 -z-10 rounded-full bg-ember/30 blur-3xl" />
-            <LogoMark className="w-full text-volt drop-shadow-[0_20px_60px_rgba(195,209,25,0.35)]" />
-            <div className="absolute -bottom-6 left-0 rounded-2xl bg-white p-5 text-ink shadow-2xl">
-              <p className="text-sm text-ink/60">Máte otázku? Zavolejte nám</p>
-              <a href={tel} className="font-display text-2xl font-bold hover:text-signal">
-                {kontakt.telefon}
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative border-t border-white/10 bg-black/20">
-          <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-3 px-5 py-6 text-sm font-medium text-white/85 sm:px-8 md:grid-cols-4">
-            {vyhody.map((v) => (
-              <li key={v} className="flex items-center gap-3">
-                <span className="h-2.5 w-4 shrink-0 -skew-x-12 bg-volt" />
-                {v}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <Uvod />
 
       {/* PRŮBĚH */}
       <Prubeh />
