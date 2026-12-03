@@ -11,7 +11,7 @@ import { kontakt, kurzy } from "@/data/site";
 export function ContactForm({ defaultKurz = "", vzhled = "vlozeny" }: { defaultKurz?: string; vzhled?: "karta" | "vlozeny" }) {
   const [sent, setSent] = useState(false);
   const karta = vzhled === "karta";
-  const obal = karta ? "roh bg-white shadow-sm" : "";
+  const obal = karta ? "roh bg-white text-ink shadow-sm" : "";
   const field = `w-full border-b-2 border-ink/15 px-4 py-3 text-ink outline-none transition placeholder:text-ink/40 focus:border-signal ${
     karta ? "bg-cream" : "bg-white"
   }`;
