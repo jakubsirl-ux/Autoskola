@@ -15,19 +15,19 @@ export function Uvod() {
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
       </div>
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:pb-24 lg:pt-40">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-12 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:grid-cols-[1.15fr_1fr] lg:pb-24 lg:pt-40">
         <div>
           <p className="skew-shape inline-block bg-white/10 px-4 py-1.5 text-sm font-medium text-white/90">
             Rodinná autoškola · Dolní Břežany
           </p>
-          <h1 className="mt-6 font-display text-5xl font-bold leading-[1.02] sm:text-7xl">
+          <h1 className="mt-6 font-display text-[2.75rem] font-bold leading-[1.02] sm:text-7xl">
             Zařaďte s&nbsp;námi <span className="text-volt">správnou rychlost.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75 sm:text-xl">
             Trpěliví instruktoři, klidná atmosféra a příprava, po které budete za volantem opravdu jistí. Od
             přihlášky až po řidičák.
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-10 grid gap-3 sm:flex sm:flex-wrap sm:gap-4">
             <Link href="/prihlasit-se" className="btn btn-volt px-8 py-4 text-lg">
               Přihlásit se do kurzu
             </Link>
@@ -51,7 +51,7 @@ export function Uvod() {
 
       <ul className="relative mx-auto grid max-w-7xl grid-cols-2 gap-1.5 px-5 pb-12 sm:px-8 md:grid-cols-4">
         {vyhody.map((v, i) => (
-          <li key={v} className="skew-shape flex items-center gap-3 bg-white/[0.06] px-6 py-4 text-sm font-semibold backdrop-blur-sm">
+          <li key={v} className="skew-shape flex items-center gap-2.5 bg-white/[0.06] px-4 py-3 text-xs font-semibold backdrop-blur-sm sm:gap-3 sm:px-6 sm:py-4 sm:text-sm">
             <span className="font-display text-volt">0{i + 1}</span>
             {v}
           </li>

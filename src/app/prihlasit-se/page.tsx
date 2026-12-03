@@ -41,7 +41,7 @@ export default function PrihlasitSe() {
   return (
     <>
       <section className="bg-glow text-white">
-        <div className="mx-auto max-w-7xl px-5 pb-16 pt-32 sm:px-8 lg:pt-40">
+        <div className="mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:pt-40">
           <p className="skew-shape inline-block bg-volt px-4 py-1 font-display text-xs font-bold uppercase tracking-[0.2em] text-ink">
             Přihláška
           </p>
@@ -54,7 +54,7 @@ export default function PrihlasitSe() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">
         <ol className="relative space-y-5 before:absolute before:bottom-8 before:left-7 before:top-8 before:w-0.5 before:bg-gradient-to-b before:from-signal before:to-volt">
           {kroky.map((k, i) => (
             <li key={k.titulek} className="relative flex gap-6">
@@ -91,7 +91,7 @@ export default function PrihlasitSe() {
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <SectionHeading
               kicker="Napište nám"

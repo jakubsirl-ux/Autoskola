@@ -6,7 +6,7 @@ import { Ikona } from "./Ikona";
 export function Prubeh() {
   return (
     <section id="prubeh" className="bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <SectionHeading
           kicker="Jak kurzy probíhají"
           title="Pět kroků k řidičáku"

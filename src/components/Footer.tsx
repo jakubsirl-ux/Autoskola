@@ -5,8 +5,8 @@ import { Logo } from "./Logo";
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-ink text-white/70">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-5 max-w-xs font-display text-lg text-white">
             Zařaďte s námi správnou rychlost!
@@ -51,7 +51,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-xs text-white/40 sm:px-8">
+        <p className="mx-auto max-w-7xl px-5 pb-24 pt-6 text-xs text-white/40 sm:px-8 lg:pb-6">
           © 2026 Autoškola Čtyřka
         </p>
       </div>

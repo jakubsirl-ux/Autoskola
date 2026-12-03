@@ -12,7 +12,7 @@ export function Dotazy() {
   const vyber = dotazy.filter((d) => d.tema === tema);
   return (
     <section id="caste-dotazy" className="bg-cream">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <SectionHeading kicker="Časté dotazy" title="Na co se nás ptáte" text="Vyberte téma a najděte odpověď." />
         <div role="tablist" aria-label="Témata" className="-mx-5 mt-10 flex gap-1 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
           {temataDotazu.map((t) => {
@@ -44,7 +44,7 @@ export function Dotazy() {
                     <span className="transition group-open:rotate-45">+</span>
                   </span>
                 </summary>
-                <p className="mt-3 pr-16 leading-relaxed text-ink/70">{d.odpoved}</p>
+                <p className="mt-3 leading-relaxed sm:pr-16 text-ink/70">{d.odpoved}</p>
               </details>
             ))}
           </div>

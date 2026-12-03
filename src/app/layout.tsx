@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, Geist } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PlovouciAkce } from "@/components/PlovouciAkce";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -24,6 +25,11 @@ export const metadata: Metadata = {
     "Rodinná autoškola v Dolních Břežanech. Řidičák skupiny B, automat, zrychlený kurz, B+E i kondiční jízdy s trpělivými instruktory.",
 };
 
+/** Barva lišty mobilního prohlížeče ladí s tmavou hlavičkou */
+export const viewport: Viewport = {
+  themeColor: "#1a0a08",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="cs" className={`${geistSans.variable} ${chakra.variable} h-full antialiased`}>
@@ -31,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <PlovouciAkce />
       </body>
     </html>
   );

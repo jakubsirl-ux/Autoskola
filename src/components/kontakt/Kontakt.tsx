@@ -54,11 +54,11 @@ function Udaje() {
 export function Kontakt() {
   return (
     <section id="kontakt" className="bg-glow text-white">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr]">
           <div className="flex flex-col">
             <SectionHeading dark kicker={kicker} title={title} text={text} />
-            <div className="roh-sm relative mt-10 h-56 overflow-hidden">
+            <div className="roh-sm relative mt-10 h-44 overflow-hidden sm:h-56">
               <Image src={pobocka} alt="Pobočka Autoškoly Čtyřka v Dolních Břežanech" placeholder="blur" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
             </div>
             <div className="mt-8">
@@ -70,7 +70,7 @@ export function Kontakt() {
           </div>
         </div>
         <div className="mt-12 border-t-4 border-volt">
-          <Mapa className="h-80" />
+          <Mapa className="h-64 sm:h-80" />
         </div>
       </div>
     </section>

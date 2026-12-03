@@ -12,7 +12,7 @@ const pismeno = (j: string) => j.charAt(0);
 export function Tym() {
   return (
     <section id="nas-tym" className="bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <SectionHeading kicker={kicker} title={title} text={text} />
         <div className="mt-14 grid grid-cols-2 gap-1.5 lg:grid-cols-4">
           {tym.map((c, i) => (
@@ -23,7 +23,7 @@ export function Tym() {
                 }`}
               >
                 <LogoMark className="absolute -right-6 -top-4 w-40 text-white/10 transition duration-500 group-hover:scale-110" />
-                <span className="font-display text-8xl font-bold leading-none text-white/90">{pismeno(c.jmeno)}</span>
+                <span className="font-display text-6xl font-bold sm:text-8xl leading-none text-white/90">{pismeno(c.jmeno)}</span>
               </div>
               <div className="mt-4 flex items-center gap-3">
                 <span className="h-3 w-5 -skew-x-[20deg] bg-volt transition-all group-hover:w-8" />

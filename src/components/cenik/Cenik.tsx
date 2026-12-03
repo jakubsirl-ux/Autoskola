@@ -62,20 +62,20 @@ function Doplnky() {
 export function Cenik() {
   return (
     <section id="cenik" className="bg-ink text-white">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <Hlavicka />
-        <div className="mt-12 grid gap-1.5 lg:grid-cols-3">
+        <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-1.5 overflow-x-auto scroll-px-5 px-5 pb-2 sm:mx-0 sm:grid sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {B.map((k) => (
             <article
               key={k.id}
-              className={`flex flex-col items-center border-t-4 border-volt bg-gradient-to-b from-signal-dark/70 to-ink-soft p-8 text-center ${roh}`}
+              className={`flex w-[85%] shrink-0 snap-start flex-col items-center border-t-4 border-volt bg-gradient-to-b from-signal-dark/70 to-ink-soft p-6 text-center sm:w-auto sm:p-8 ${roh}`}
             >
               <Tachometr n={k.jizdyTydne ?? 0} ostry />
               <p className="mt-2 font-display text-sm font-bold uppercase tracking-[0.2em] text-volt">{k.frekvence}</p>
               <h3 className="mt-4 font-display text-2xl font-bold">{k.nazev}</h3>
               <p className="mt-2 flex-1 text-white/70">{k.kratce}</p>
               <p className="mt-1 text-sm text-white/50">{k.vek}</p>
-              <Cena k={k} className="mt-6 text-5xl" />
+              <Cena k={k} className="mt-6 text-4xl sm:text-5xl" />
               <Link href="/prihlasit-se" className="btn btn-volt mt-6 w-full">
                 Přihlásit se
               </Link>

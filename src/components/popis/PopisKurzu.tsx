@@ -42,7 +42,7 @@ export function PopisKurzu() {
 
   return (
     <section id="popis-kurzu" className="bg-cream">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <SectionHeading
           kicker="Popis kurzů"
           title="Co vás v kurzu čeká"
@@ -69,9 +69,9 @@ export function PopisKurzu() {
           role="tabpanel"
           className="mt-4 grid bg-white roh lg:grid-cols-[1.6fr_1fr]"
         >
-          <div className="border-l-[6px] border-signal p-8 sm:p-10">
+          <div className="border-l-[6px] border-signal p-6 sm:p-10">
             <h3 className="font-display text-2xl font-bold sm:text-3xl">{p.nadpis}</h3>
-            <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink/75">
+            <div className="mt-5 space-y-4 leading-relaxed text-ink/75 sm:text-lg">
               {p.odstavce.map((o) => (
                 <p key={o}>{o}</p>
               ))}
