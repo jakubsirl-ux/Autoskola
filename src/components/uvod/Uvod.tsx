@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { kontakt, vyhody } from "@/data/site";
 import { LogoMark } from "../Logo";
 import pobocka from "../../../public/pobocka.jpg";
@@ -7,13 +8,15 @@ import pobocka from "../../../public/pobocka.jpg";
 const tel = `tel:${kontakt.telefon.replace(/\s/g, "")}`;
 
 /** Úvodní sekce: text vlevo, logo s telefonem vpravo, v pozadí vpravo fotka pobočky ztrácející se do tmy */
-export function Uvod() {
+export function Uvod({ pozadi }: { pozadi?: ReactNode }) {
   return (
     <section className="bg-glow relative overflow-hidden text-white">
-      <div className="absolute inset-y-0 right-0 w-[60%] [mask-image:linear-gradient(to_right,transparent,black_45%)]">
-        <Image src={pobocka} alt="" placeholder="blur" fill priority sizes="60vw" className="object-cover opacity-40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
-      </div>
+      {pozadi ?? (
+        <div className="absolute inset-y-0 right-0 w-[60%] [mask-image:linear-gradient(to_right,transparent,black_45%)]">
+          <Image src={pobocka} alt="" placeholder="blur" fill priority sizes="60vw" className="object-cover opacity-40" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
+        </div>
+      )}
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 pb-12 pt-28 sm:px-8 sm:pb-20 sm:pt-32 lg:grid-cols-[1.15fr_1fr] lg:pb-24 lg:pt-40">
         <div>
