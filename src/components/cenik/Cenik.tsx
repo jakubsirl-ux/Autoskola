@@ -1,50 +1,11 @@
 import Link from "next/link";
 import { kurzy, type Kurz } from "@/data/site";
 import { SectionHeading } from "../SectionHeading";
-import { Cena, DoplnkyRozbalovaci, kurzyB, kurzyDalsi } from "./shared";
+import { Cena, DoplnkyRozbalovaci, kurzyB, kurzyDalsi, Tachometr } from "./shared";
 
 const B = kurzyB(kurzy);
 const DALSI = kurzyDalsi(kurzy);
 const popisDalsiho = (k: Kurz) => k.obsah?.join(" · ") ?? k.pozn ?? k.kratce;
-
-/** Tachometr – ručička ukazuje počet jízd týdně (0–4) */
-function Tachometr({ n }: { n: number }) {
-  const r = 80;
-  const delka = Math.PI * r;
-  const podil = n / 4;
-  const uhel = -90 + 180 * podil;
-  return (
-    <svg viewBox="0 0 200 120" className="w-full max-w-[16rem]" aria-hidden="true">
-      <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="rgb(255 255 255 / 0.12)" strokeWidth="14" strokeLinecap="round" />
-      <path
-        d="M20 100 A80 80 0 0 1 180 100"
-        fill="none"
-        stroke="#c3d119"
-        strokeWidth="14"
-        strokeLinecap="round"
-        strokeDasharray={`${delka * podil} ${delka}`}
-      />
-      {[0, 1, 2, 3, 4].map((i) => {
-        const a = Math.PI - (Math.PI * i) / 4;
-        return (
-          <text
-            key={i}
-            x={100 + 58 * Math.cos(a)}
-            y={104 - 58 * Math.sin(a)}
-            textAnchor="middle"
-            className="fill-white/50 text-[11px] font-bold"
-          >
-            {i}
-          </text>
-        );
-      })}
-      <g transform={`rotate(${uhel} 100 100)`}>
-        <polygon points="96,100 104,100 100,52" fill="#fff" />
-      </g>
-      <circle cx="100" cy="100" r="9" fill="#c8321f" stroke="#fff" strokeWidth="3" />
-    </svg>
-  );
-}
 
 export function Cenik() {
   return (
