@@ -38,6 +38,21 @@ body {
     linear-gradient(160deg, #3a120c 0%, #1a0a08 70%);
 }
 
+/* Běžící pás (návrh úvodu H10) */
+@keyframes pas {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-pas {
+  animation: pas 30s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-pas {
+    animation: none;
+  }
+}
+
 details summary::-webkit-details-marker {
   display: none;
 }

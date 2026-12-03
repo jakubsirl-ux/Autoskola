@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
 import { Cenik } from "@/components/cenik/Cenik";
+import { Dotazy } from "@/components/dotazy/Dotazy";
 import { PopisKurzu } from "@/components/popis/PopisKurzu";
 import { Prubeh } from "@/components/prubeh/Prubeh";
 import { LogoMark } from "@/components/Logo";
 import { SectionHeading } from "@/components/SectionHeading";
-import { dotazy, kontakt, tym, vyhody } from "@/data/site";
+import { kontakt, tym, vyhody } from "@/data/site";
 import pobocka from "../../public/pobocka.jpg";
 
 const tel = `tel:${kontakt.telefon.replace(/\s/g, "")}`;
@@ -109,36 +110,7 @@ export default function Home() {
       </section>
 
       {/* ČASTÉ DOTAZY */}
-      <section id="caste-dotazy" className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading
-              kicker="Časté dotazy"
-              title="Na co se nás ptáte"
-              text="Nenašli jste odpověď? Zavolejte nám, rádi vše vysvětlíme."
-            />
-            <a
-              href={tel}
-              className="skew-shape mt-8 inline-block bg-signal px-7 py-3.5 font-bold text-white transition hover:bg-signal-dark"
-            >
-              {kontakt.telefon}
-            </a>
-          </div>
-          <div className="divide-y divide-ink/10 rounded-3xl bg-white px-6 shadow-sm ring-1 ring-ink/5 sm:px-8">
-            {dotazy.map((d) => (
-              <details key={d.otazka} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold sm:text-lg">
-                  {d.otazka}
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-cream text-signal transition group-open:rotate-45 group-open:bg-signal group-open:text-white">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 pr-12 leading-relaxed text-ink/70">{d.odpoved}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Dotazy />
 
       {/* KONTAKT */}
       <section id="kontakt" className="bg-glow text-white">
