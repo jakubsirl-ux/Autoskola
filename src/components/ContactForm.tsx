@@ -3,21 +3,28 @@
 import { useState } from "react";
 import { kontakt, kurzy } from "@/data/site";
 
-const field =
-  "w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-ink outline-none transition placeholder:text-ink/40 focus:border-signal focus:ring-4 focus:ring-signal/15";
+const pole = (tmavy: boolean) =>
+  `w-full border-b-2 px-4 py-3 outline-none transition ${
+    tmavy
+      ? "border-white/20 bg-white/[0.06] text-white placeholder:text-white/35 focus:border-volt [&>option]:text-ink"
+      : "border-ink/15 bg-cream text-ink placeholder:text-ink/40 focus:border-signal"
+  }`;
+const roh = "[clip-path:polygon(0_0,calc(100%-2rem)_0,100%_2rem,100%_100%,0_100%)]";
 
-// Formulář zatím nikam neodesílá – napojení na e-mail doplníme, až bude znám cílový e-mail.
-export function ContactForm({ defaultKurz = "" }: { defaultKurz?: string }) {
+// Formulář zatím nikam neodesílá. Napojení na e-mail doplníme, až bude znám cílový e-mail.
+export function ContactForm({ defaultKurz = "", tmavy = false }: { defaultKurz?: string; tmavy?: boolean }) {
   const [sent, setSent] = useState(false);
+  const field = pole(tmavy);
+  const obal = tmavy ? "bg-white/[0.04] text-white" : "bg-white text-ink shadow-sm";
 
   if (sent) {
     return (
-      <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-ink/5">
+      <div className={`border-l-[6px] border-volt p-8 ${obal} ${roh}`}>
         <p className="font-display text-2xl font-bold">Děkujeme!</p>
-        <p className="mt-3 text-ink/70">
+        <p className={`mt-3 ${tmavy ? "text-white/70" : "text-ink/70"}`}>
           Formulář je zatím ve zkušebním provozu a zprávy ještě neodcházejí. Ozvěte se nám prosím
           telefonicky na{" "}
-          <a className="font-semibold text-signal" href={`tel:${kontakt.telefon.replace(/\s/g, "")}`}>
+          <a className={`font-semibold ${tmavy ? "text-volt" : "text-signal"}`} href={`tel:${kontakt.telefon.replace(/\s/g, "")}`}>
             {kontakt.telefon}
           </a>
           .
@@ -28,7 +35,7 @@ export function ContactForm({ defaultKurz = "" }: { defaultKurz?: string }) {
 
   return (
     <form
-      className="grid gap-4 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ink/5 sm:grid-cols-2 sm:p-8"
+      className={`grid gap-4 p-6 sm:grid-cols-2 sm:p-8 ${obal} ${roh}`}
       onSubmit={(e) => {
         e.preventDefault();
         setSent(true);
@@ -63,7 +70,7 @@ export function ContactForm({ defaultKurz = "" }: { defaultKurz?: string }) {
       </label>
       <button
         type="submit"
-        className="skew-shape bg-signal px-8 py-4 font-bold text-white transition hover:bg-signal-dark sm:col-span-2 sm:justify-self-start"
+        className={`skew-shape px-8 py-4 font-display font-bold uppercase tracking-wide transition sm:col-span-2 sm:justify-self-start ${tmavy ? "bg-volt text-ink hover:bg-volt-bright" : "bg-signal text-white hover:bg-signal-dark"}`}
       >
         Odeslat zprávu
       </button>
