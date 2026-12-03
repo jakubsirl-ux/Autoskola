@@ -260,59 +260,84 @@ export const tym = [
   { jmeno: "Martin Č." },
 ];
 
-export const dotazy = [
+export type TemaDotazu = "prihlaska" | "platby" | "vycvik" | "zkousky" | "autoskola";
+
+export const temataDotazu: { id: TemaDotazu; nazev: string }[] = [
+  { id: "prihlaska", nazev: "Přihláška" },
+  { id: "platby", nazev: "Cena a platby" },
+  { id: "vycvik", nazev: "Výcvik" },
+  { id: "zkousky", nazev: "Zkoušky" },
+  { id: "autoskola", nazev: "O autoškole" },
+];
+
+export const dotazy: { tema: TemaDotazu; otazka: string; odpoved: string }[] = [
   {
+    tema: "prihlaska",
     otazka: "Co potřebuji k zápisu?",
     odpoved:
       "Posudek o zdravotní způsobilosti od praktického lékaře a vyplněnou žádost o přijetí k výuce a výcviku (ke stažení na stránce Přihlásit se).",
   },
   {
+    tema: "prihlaska",
     otazka: "Jak se do autoškoly přihlásím?",
     odpoved:
       "Postup najdete na stránce Přihlásit se. Nebo rovnou zavolejte některému z instruktorů a vše domluvíme.",
   },
   {
+    tema: "platby",
     otazka: "Co je v ceně kurzu?",
     odpoved:
       "Teorie, praktické jízdy a výcvik. Správní poplatky, lékařský posudek a případné jízdy navíc se obvykle hradí zvlášť.",
   },
-  { otazka: "Dá se platit na splátky?", odpoved: "Ano, platbu lze rozložit na dvě splátky (poplatek 1 000 Kč)." },
+  { tema: "platby",
+    otazka: "Dá se platit na splátky?", odpoved: "Ano, platbu lze rozložit na dvě splátky (poplatek 1 000 Kč)." },
   {
+    tema: "platby",
     otazka: "Vrací se peníze, když kurz nedokončím?",
     odpoved: "Záleží na tom, v jaké fázi kurz ukončíte, a na podmínkách. Rádi vám vše vysvětlíme.",
   },
-  { otazka: "Jak často probíhají jízdy?", odpoved: "Termíny jízd plánujeme individuálně podle vás." },
+  { tema: "vycvik",
+    otazka: "Jak často probíhají jízdy?", odpoved: "Termíny jízd plánujeme individuálně podle vás." },
   {
+    tema: "vycvik",
     otazka: "Můžu si domluvit místo začátku nebo konce jízdy?",
     odpoved: "V některých případech ano, po domluvě s instruktorem. U kurzu B VIP je vyzvednutí samozřejmostí.",
   },
   {
+    tema: "zkousky",
     otazka: "Jak probíhá závěrečná zkouška?",
     odpoved:
       "Skládá se z testu na počítači a praktické jízdy se zkušebním komisařem. Když se nepovede, domluvíme opravný termín, obvykle co nejdřív podle kapacity úřadu.",
   },
   {
+    tema: "zkousky",
     otazka: "Kolik stojí zkouška a případné opravy?",
     odpoved:
       "Úřední poplatek k závěrečné zkoušce je 700 Kč. Každý další pokus stojí 1 000 Kč za test i za jízdu.",
   },
   {
+    tema: "autoskola",
     otazka: "Kde sídlíte a kde probíhá teorie?",
     odpoved: "U náměstí 711 v Dolních Břežanech. Teorie probíhá v naší nové moderní učebně.",
   },
-  { otazka: "Dá se teorie studovat online?", odpoved: "Zatím ne, ale připravujeme to." },
+  { tema: "vycvik",
+    otazka: "Dá se teorie studovat online?", odpoved: "Zatím ne, ale připravujeme to." },
   {
+    tema: "autoskola",
     otazka: "Mají instruktoři trpělivý přístup?",
     odpoved: "Ano. Zakládáme si na klidném a srozumitelném vysvětlování bez stresu.",
   },
   {
+    tema: "prihlaska",
     otazka: "Můžu k vám přestoupit z jiné autoškoly?",
     odpoved:
       "Ano. Stačí, když vám původní autoškola vystaví potvrzení o odučených hodinách a lekcích. Převod stojí 6 990 Kč a v ceně je jedna vyučovací hodina.",
   },
   {
+    tema: "vycvik",
     otazka: "Jezdíte i o víkendech nebo večer?",
     odpoved: "Podle kurzu a předchozí domluvy ano.",
   },
-  { otazka: "Můžu si vybrat instruktora?", odpoved: "Ano, můžete si vybrat ze všech našich instruktorů." },
+  { tema: "autoskola",
+    otazka: "Můžu si vybrat instruktora?", odpoved: "Ano, můžete si vybrat ze všech našich instruktorů." },
 ];
