@@ -13,7 +13,7 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-volt">Web</h2>
+          <h2 className="stitek text-volt">Web</h2>
           <ul className="mt-4 space-y-2 text-sm">
             {navigace.map((n) => (
               <li key={n.href}>
@@ -30,7 +30,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-volt">Kontakt</h2>
+          <h2 className="stitek text-volt">Kontakt</h2>
           <address className="mt-4 space-y-2 text-sm not-italic">
             <p>
               {kontakt.adresa}

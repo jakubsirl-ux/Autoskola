@@ -5,70 +5,70 @@ import { SectionHeading } from "../SectionHeading";
 import pobocka from "../../../public/pobocka.jpg";
 
 const tel = (t: string) => `tel:${t.replace(/\s/g, "")}`;
-const kicker = "Napište nám";
-const title = "Kde nás najdete";
-const text = "Zastavte se u nás na pobočce, zavolejte, nebo nám napište.";
 
-function Mapa({ className = "" }: { className?: string }) {
-  return (
-    <iframe
-      title="Mapa: Autoškola Čtyřka, U náměstí 711, Dolní Břežany"
-      src={kontakt.mapaEmbed}
-      className={`w-full border-0 grayscale-[0.4] ${className}`}
-      loading="lazy"
-      referrerPolicy="no-referrer-when-downgrade"
-    />
-  );
-}
-
-function Navigovat({ className = "" }: { className?: string }) {
-  return (
-    <a href={kontakt.mapaOdkaz} target="_blank" rel="noreferrer" className={`inline-block font-semibold underline-offset-4 hover:underline ${className}`}>
-      Navigovat →
-    </a>
-  );
-}
-
-/** Sekce „Kde nás najdete“: velká fotka pobočky se šikmým okrajem a adresou, vpravo tmavý formulář, dole mapa */
+/**
+ * Sekce „Kde nás najdete“: stejný vzor jako popis kurzů a dotazy.
+ * Vlevo formulář s červenou hranou, vpravo tmavý box s pobočkou a telefony, pod tím mapa.
+ */
 export function Kontakt() {
   return (
-    <section id="kontakt" className="bg-ink text-white">
-      <div className="grid lg:grid-cols-2">
-        <div className="relative min-h-[28rem] lg:min-h-full">
-          <Image src={pobocka} alt="Pobočka Autoškoly Čtyřka v Dolních Břežanech" placeholder="blur" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover lg:[clip-path:polygon(0_0,100%_0,85%_100%,0_100%)]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-transparent lg:[clip-path:polygon(0_0,100%_0,85%_100%,0_100%)]" />
-          <div className="absolute inset-x-0 bottom-0 p-8 sm:p-12">
-            <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-volt">Pobočka</p>
-            <p className="mt-2 font-display text-3xl font-bold">
-              {kontakt.adresa}, {kontakt.mesto}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-6">
-              <a href={tel(kontakt.telefon)} className="skew-shape bg-volt px-6 py-3 font-display font-bold text-ink">
+    <section id="kontakt" className="bg-white">
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <SectionHeading
+          kicker="Napište nám"
+          title="Kde nás najdete"
+          text="Zastavte se u nás na pobočce, zavolejte, nebo nám napište."
+        />
+
+        <div className="mt-10 grid gap-1.5 lg:grid-cols-[1.6fr_1fr]">
+          <div className="border-l-[6px] border-signal bg-cream">
+            <ContactForm />
+          </div>
+
+          <aside className="roh relative flex flex-col overflow-hidden bg-ink text-white">
+            <div className="relative h-40">
+              <Image
+                src={pobocka}
+                alt="Pobočka Autoškoly Čtyřka v Dolních Břežanech"
+                placeholder="blur"
+                fill
+                sizes="(min-width: 1024px) 30vw, 100vw"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink to-transparent" />
+            </div>
+            <span aria-hidden className="absolute -right-10 top-0 h-full w-24 -skew-x-[20deg] bg-signal/25" />
+            <div className="relative flex flex-1 flex-col p-8 pt-2 sm:p-10 sm:pt-2">
+              <p className="stitek text-volt">Pobočka</p>
+              <p className="mt-3 font-display text-2xl font-bold">{kontakt.adresa}</p>
+              <p className="text-white/70">{kontakt.mesto}</p>
+
+              <p className="stitek mt-8 text-volt">Telefon</p>
+              <a href={tel(kontakt.telefon)} className="mt-2 font-display text-2xl font-bold hover:text-volt">
                 {kontakt.telefon}
               </a>
-              <Navigovat className="text-white/80 hover:text-white" />
+              <div className="mt-2 space-y-0.5 text-sm text-white/65">
+                {kontakt.telefonyInstruktoru.map((t) => (
+                  <a key={t} href={tel(t)} className="block hover:text-white">
+                    {t}
+                  </a>
+                ))}
+              </div>
+
+              <a href={kontakt.mapaOdkaz} target="_blank" rel="noreferrer" className="btn btn-volt mt-8 self-start">
+                Navigovat
+              </a>
             </div>
-          </div>
+          </aside>
         </div>
-        <div className="px-5 py-24 sm:px-8 lg:px-16">
-          <SectionHeading dark kicker={kicker} title={title} text={text} />
-          <div className="mt-10">
-            <ContactForm tmavy />
-          </div>
-          <div className="mt-8">
-            <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-white/50">Instruktoři</p>
-            <div className="mt-2 flex flex-wrap gap-x-6 gap-y-1">
-              {kontakt.telefonyInstruktoru.map((t) => (
-                <a key={t} href={tel(t)} className="font-semibold text-white/80 hover:text-volt">
-                  {t}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="border-t-4 border-volt">
-        <Mapa className="h-72" />
+
+        <iframe
+          title="Mapa: Autoškola Čtyřka, U náměstí 711, Dolní Břežany"
+          src={kontakt.mapaEmbed}
+          className="roh-sm mt-1.5 h-80 w-full border-0 grayscale-[0.4]"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
       </div>
     </section>
   );

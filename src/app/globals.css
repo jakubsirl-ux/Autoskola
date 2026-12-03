@@ -31,6 +31,64 @@ body {
   clip-path: polygon(0.75rem 0, 100% 0, calc(100% - 0.75rem) 100%, 0 100%);
 }
 
+/* Zkosený roh vpravo nahoře (karty, panely, boxy) */
+@utility roh {
+  clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%);
+}
+@utility roh-sm {
+  clip-path: polygon(0 0, calc(100% - 1.25rem) 0, 100% 1.25rem, 100% 100%, 0 100%);
+}
+
+/* Tlačítka: jeden tvar a písmo, barva podle třídy */
+@utility btn {
+  display: inline-block;
+  clip-path: polygon(0.75rem 0, 100% 0, calc(100% - 0.75rem) 100%, 0 100%);
+  padding: 0.875rem 1.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  text-align: center;
+  transition: background-color 150ms, color 150ms;
+}
+@utility btn-volt {
+  background: var(--color-volt);
+  color: var(--color-ink);
+  &:hover {
+    background: var(--color-volt-bright);
+  }
+}
+@utility btn-signal {
+  background: var(--color-signal);
+  color: white;
+  &:hover {
+    background: var(--color-signal-dark);
+  }
+}
+@utility btn-ink {
+  background: var(--color-ink);
+  color: white;
+  &:hover {
+    background: var(--color-signal);
+  }
+}
+@utility btn-ghost {
+  background: rgb(255 255 255 / 0.1);
+  color: white;
+  &:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+}
+
+/* Malý štítek nad obsahem boxu („V kostce“, „Pobočka“…) */
+@utility stitek {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
 .bg-glow {
   background:
     radial-gradient(60rem 40rem at 85% 10%, rgb(232 103 60 / 0.55), transparent 60%),

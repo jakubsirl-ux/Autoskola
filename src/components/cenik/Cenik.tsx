@@ -6,8 +6,8 @@ import { Cena, CenaDoplnku, kurzyB, kurzyDalsi, Tachometr } from "./shared";
 const B = kurzyB(kurzy);
 const DALSI = kurzyDalsi(kurzy);
 const popisDalsiho = (k: Kurz) => k.obsah?.join(" · ") ?? k.pozn ?? k.kratce;
-const roh = "[clip-path:polygon(0_0,calc(100%-2rem)_0,100%_2rem,100%_100%,0_100%)]";
-const rohMaly = "[clip-path:polygon(0_0,calc(100%-1.25rem)_0,100%_1.25rem,100%_100%,0_100%)]";
+const roh = "roh";
+const rohMaly = "roh-sm";
 
 function Hlavicka() {
   return (
@@ -76,7 +76,7 @@ export function Cenik() {
               <p className="mt-2 flex-1 text-white/70">{k.kratce}</p>
               <p className="mt-1 text-sm text-white/50">{k.vek}</p>
               <Cena k={k} className="mt-6 text-5xl" />
-              <Link href="/prihlasit-se" className="skew-shape mt-6 w-full bg-volt py-3.5 font-display font-bold uppercase tracking-wide text-ink transition hover:bg-volt-bright">
+              <Link href="/prihlasit-se" className="btn btn-volt mt-6 w-full">
                 Přihlásit se
               </Link>
               <a href={`#popis-${k.id}`} className="mt-3 text-sm font-semibold text-white/60 transition hover:text-white">

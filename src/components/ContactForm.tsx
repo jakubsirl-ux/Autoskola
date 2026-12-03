@@ -3,28 +3,26 @@
 import { useState } from "react";
 import { kontakt, kurzy } from "@/data/site";
 
-const pole = (tmavy: boolean) =>
-  `w-full border-b-2 px-4 py-3 outline-none transition ${
-    tmavy
-      ? "border-white/20 bg-white/[0.06] text-white placeholder:text-white/35 focus:border-volt [&>option]:text-ink"
-      : "border-ink/15 bg-cream text-ink placeholder:text-ink/40 focus:border-signal"
-  }`;
-const roh = "[clip-path:polygon(0_0,calc(100%-2rem)_0,100%_2rem,100%_100%,0_100%)]";
-
-// Formulář zatím nikam neodesílá. Napojení na e-mail doplníme, až bude znám cílový e-mail.
-export function ContactForm({ defaultKurz = "", tmavy = false }: { defaultKurz?: string; tmavy?: boolean }) {
+/**
+ * Kontaktní formulář. „karta“ = vlastní bílý box se zkoseným rohem,
+ * „vlozeny“ = bez boxu, do panelu, který už má pozadí (vstupní pole jsou bílá).
+ * Formulář zatím nikam neodesílá. Napojení na e-mail doplníme, až bude znám cílový e-mail.
+ */
+export function ContactForm({ defaultKurz = "", vzhled = "vlozeny" }: { defaultKurz?: string; vzhled?: "karta" | "vlozeny" }) {
   const [sent, setSent] = useState(false);
-  const field = pole(tmavy);
-  const obal = tmavy ? "bg-white/[0.04] text-white" : "bg-white text-ink shadow-sm";
+  const karta = vzhled === "karta";
+  const obal = karta ? "roh bg-white shadow-sm" : "";
+  const field = `w-full border-b-2 border-ink/15 px-4 py-3 text-ink outline-none transition placeholder:text-ink/40 focus:border-signal ${
+    karta ? "bg-cream" : "bg-white"
+  }`;
 
   if (sent) {
     return (
-      <div className={`border-l-[6px] border-volt p-8 ${obal} ${roh}`}>
+      <div className={`p-8 sm:p-10 ${obal}`}>
         <p className="font-display text-2xl font-bold">Děkujeme!</p>
-        <p className={`mt-3 ${tmavy ? "text-white/70" : "text-ink/70"}`}>
-          Formulář je zatím ve zkušebním provozu a zprávy ještě neodcházejí. Ozvěte se nám prosím
-          telefonicky na{" "}
-          <a className={`font-semibold ${tmavy ? "text-volt" : "text-signal"}`} href={`tel:${kontakt.telefon.replace(/\s/g, "")}`}>
+        <p className="mt-3 text-ink/70">
+          Formulář je zatím ve zkušebním provozu a zprávy ještě neodcházejí. Ozvěte se nám prosím telefonicky na{" "}
+          <a className="font-semibold text-signal" href={`tel:${kontakt.telefon.replace(/\s/g, "")}`}>
             {kontakt.telefon}
           </a>
           .
@@ -35,7 +33,7 @@ export function ContactForm({ defaultKurz = "", tmavy = false }: { defaultKurz?:
 
   return (
     <form
-      className={`grid gap-4 p-6 sm:grid-cols-2 sm:p-8 ${obal} ${roh}`}
+      className={`grid gap-4 p-6 sm:grid-cols-2 sm:p-10 ${obal}`}
       onSubmit={(e) => {
         e.preventDefault();
         setSent(true);
@@ -68,10 +66,7 @@ export function ContactForm({ defaultKurz = "", tmavy = false }: { defaultKurz?:
         Zpráva
         <textarea name="zprava" rows={4} className={field} placeholder="Na co se chcete zeptat?" />
       </label>
-      <button
-        type="submit"
-        className={`skew-shape px-8 py-4 font-display font-bold uppercase tracking-wide transition sm:col-span-2 sm:justify-self-start ${tmavy ? "bg-volt text-ink hover:bg-volt-bright" : "bg-signal text-white hover:bg-signal-dark"}`}
-      >
+      <button type="submit" className="btn btn-signal sm:col-span-2 sm:justify-self-start">
         Odeslat zprávu
       </button>
     </form>

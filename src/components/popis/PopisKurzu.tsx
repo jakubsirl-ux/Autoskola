@@ -67,7 +67,7 @@ export function PopisKurzu() {
         <div
           id="popis-panel"
           role="tabpanel"
-          className="mt-4 grid bg-white [clip-path:polygon(0_0,calc(100%-2.5rem)_0,100%_2.5rem,100%_100%,0_100%)] lg:grid-cols-[1.6fr_1fr]"
+          className="mt-4 grid bg-white roh lg:grid-cols-[1.6fr_1fr]"
         >
           <div className="border-l-[6px] border-signal p-8 sm:p-10">
             <h3 className="font-display text-2xl font-bold sm:text-3xl">{p.nadpis}</h3>
@@ -89,7 +89,7 @@ export function PopisKurzu() {
           </div>
           <aside className="relative flex flex-col overflow-hidden bg-ink p-8 text-white sm:p-10">
             <span aria-hidden className="absolute -right-10 top-0 h-full w-24 -skew-x-[20deg] bg-signal/25" />
-            <p className="relative font-display text-sm font-bold uppercase tracking-[0.25em] text-volt">V kostce</p>
+            <p className="relative stitek text-volt">V kostce</p>
             {radky.length > 0 && (
               <dl className="relative mt-6 space-y-4">
                 {radky.map(([k, v]) => (
@@ -108,7 +108,7 @@ export function PopisKurzu() {
             )}
             <Link
               href="/prihlasit-se"
-              className="skew-shape relative mt-8 bg-volt py-3.5 text-center font-display font-bold uppercase tracking-wide text-ink transition hover:bg-volt-bright lg:mt-auto"
+              className="btn btn-volt relative mt-8 lg:mt-auto"
             >
               Přihlásit se do kurzu
             </Link>

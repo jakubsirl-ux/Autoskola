@@ -2,7 +2,7 @@ import { tym } from "@/data/site";
 import { LogoMark } from "../Logo";
 import { SectionHeading } from "../SectionHeading";
 
-const roh = "[clip-path:polygon(0_0,calc(100%-2rem)_0,100%_2rem,100%_100%,0_100%)]";
+const roh = "roh";
 const kicker = "Náš tým";
 const title = "Instruktoři s trpělivostí";
 const text = "Vysvětlujeme v klidu a srozumitelně. Instruktora si u nás můžete vybrat sami.";

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactForm } from "@/components/ContactForm";
+import { SectionHeading } from "@/components/SectionHeading";
 import { kontakt } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -60,7 +61,7 @@ export default function PrihlasitSe() {
               <span className="skew-shape relative z-10 flex h-14 w-14 shrink-0 items-center justify-center bg-signal font-display text-xl font-bold text-white">
                 {i + 1}
               </span>
-              <div className="flex-1 rounded-3xl bg-white p-6 shadow-sm ring-1 ring-ink/5 sm:p-7">
+              <div className="flex-1 roh-sm border-l-[6px] border-signal bg-white p-6 sm:p-7">
                 <h2 className="font-display text-xl font-bold sm:text-2xl">{k.titulek}</h2>
                 <p className="mt-2 leading-relaxed text-ink/70">{k.text}</p>
                 {k.akce &&
@@ -75,7 +76,7 @@ export default function PrihlasitSe() {
                     <a
                       href={k.akce.href}
                       {...("external" in k.akce ? { target: "_blank", rel: "noreferrer" } : {})}
-                      className="skew-shape mt-4 inline-block bg-volt px-5 py-2.5 text-sm font-bold text-ink transition hover:bg-volt-bright"
+                      className="btn btn-volt mt-4 px-5 py-2.5 text-sm"
                     >
                       {k.akce.label}
                     </a>
@@ -92,18 +93,21 @@ export default function PrihlasitSe() {
       <section className="bg-white">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
           <div>
-            <h2 className="font-display text-3xl font-bold sm:text-4xl">Máte dotaz k přihlášce?</h2>
-            <p className="mt-4 text-lg text-ink/70">
-              Napište nám, nebo se zastavte na pobočce {kontakt.adresa}, {kontakt.mesto}.
-            </p>
+            <SectionHeading
+              kicker="Napište nám"
+              title="Máte dotaz k přihlášce?"
+              text={`Napište nám, nebo se zastavte na pobočce ${kontakt.adresa}, ${kontakt.mesto}.`}
+            />
             <a
               href={tel}
-              className="skew-shape mt-8 inline-block bg-signal px-7 py-3.5 font-bold text-white transition hover:bg-signal-dark"
+              className="btn btn-signal mt-8"
             >
               {kontakt.telefon}
             </a>
           </div>
-          <ContactForm />
+          <div className="border-l-[6px] border-signal bg-cream">
+            <ContactForm />
+          </div>
         </div>
       </section>
     </>

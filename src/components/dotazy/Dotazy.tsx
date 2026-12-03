@@ -48,15 +48,15 @@ export function Dotazy() {
               </details>
             ))}
           </div>
-          <aside className="relative flex flex-col overflow-hidden bg-ink p-8 text-white [clip-path:polygon(0_0,calc(100%-2rem)_0,100%_2rem,100%_100%,0_100%)] sm:p-10">
+          <aside className="relative flex flex-col overflow-hidden bg-ink p-8 text-white roh sm:p-10">
             <span aria-hidden className="absolute -right-10 top-0 h-full w-24 -skew-x-[20deg] bg-signal/25" />
-            <p className="relative font-display text-sm font-bold uppercase tracking-[0.25em] text-volt">Nenašli jste odpověď?</p>
+            <p className="relative stitek text-volt">Nenašli jste odpověď?</p>
             <p className="relative mt-4 text-lg leading-relaxed text-white/75">
               Zavolejte nám. Rádi vám vše vysvětlíme a poradíme, jaký kurz se pro vás hodí.
             </p>
             <a
               href={tel}
-              className="skew-shape relative mt-8 inline-block self-start bg-volt px-7 py-3.5 font-display font-bold uppercase tracking-wide text-ink transition hover:bg-volt-bright lg:mt-auto"
+              className="btn btn-volt relative mt-8 self-start lg:mt-auto"
             >
               {kontakt.telefon}
             </a>

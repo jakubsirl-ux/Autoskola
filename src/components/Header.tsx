@@ -48,7 +48,7 @@ export function Header() {
           </a>
           <Link
             href="/prihlasit-se"
-            className="skew-shape bg-volt px-6 py-2.5 text-sm font-bold text-ink transition hover:bg-volt-bright"
+            className="btn btn-volt px-6 py-2.5 text-sm"
           >
             Přihlásit se
           </Link>
@@ -92,7 +92,7 @@ export function Header() {
           <Link
             href="/prihlasit-se"
             onClick={() => setOpen(false)}
-            className="skew-shape mt-8 block bg-volt py-4 text-center font-bold text-ink"
+            className="btn btn-volt mt-8 w-full py-4"
           >
             Přihlásit se
           </Link>

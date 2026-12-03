@@ -28,10 +28,10 @@ export function Uvod() {
             přihlášky až po řidičák.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Link href="/prihlasit-se" className="skew-shape bg-volt px-8 py-4 text-lg font-bold text-ink transition hover:bg-volt-bright">
+            <Link href="/prihlasit-se" className="btn btn-volt px-8 py-4 text-lg">
               Přihlásit se do kurzu
             </Link>
-            <Link href="#cenik" className="skew-shape bg-white/10 px-8 py-4 text-lg font-semibold text-white transition hover:bg-white/20">
+            <Link href="#cenik" className="btn btn-ghost px-8 py-4 text-lg">
               Ceník kurzů
             </Link>
           </div>
@@ -41,7 +41,7 @@ export function Uvod() {
           <LogoMark className="w-full text-volt drop-shadow-[0_20px_60px_rgba(195,209,25,0.35)]" />
           <a
             href={tel}
-            className="group absolute -bottom-8 left-0 block border-l-[6px] border-volt bg-white p-5 pr-10 text-ink shadow-2xl [clip-path:polygon(0_0,calc(100%-1.5rem)_0,100%_1.5rem,100%_100%,0_100%)]"
+            className="group absolute -bottom-8 left-0 block border-l-[6px] border-volt bg-white p-5 pr-10 text-ink shadow-2xl roh-sm"
           >
             <span className="block text-xs font-bold uppercase tracking-[0.2em] text-signal">Máte otázku? Zavolejte nám</span>
             <span className="mt-1 block font-display text-2xl font-bold group-hover:text-signal">{kontakt.telefon}</span>
