@@ -2,10 +2,10 @@ import { prubeh } from "@/data/site";
 import { SectionHeading } from "../SectionHeading";
 import { Ikona } from "./Ikona";
 
-/** Sekce „Jak kurzy probíhají“ – vodorovná asfaltová silnice se zastávkami */
+/** Sekce „Jak kurzy probíhají“: vodorovná asfaltová silnice přes celou šířku okna se zastávkami */
 export function Prubeh() {
   return (
-    <section id="prubeh" className="bg-white">
+    <section id="prubeh" className="overflow-x-clip bg-white">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
         <SectionHeading
           kicker="Jak kurzy probíhají"
@@ -13,8 +13,8 @@ export function Prubeh() {
           text="Celým kurzem vás provedeme krok za krokem. Nemusíte nic řešit sami."
         />
         <div className="relative mt-16">
-          <div className="absolute left-0 right-0 top-9 hidden h-12 -translate-y-1/2 bg-[#2b2624] lg:block">
-            <div className="absolute inset-x-6 top-1/2 h-0.5 -translate-y-1/2 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.8)_0_16px,transparent_16px_32px)]" />
+          <div className="absolute left-1/2 top-9 hidden h-12 w-screen -translate-x-1/2 -translate-y-1/2 bg-[#2b2624] lg:block">
+            <div className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-[repeating-linear-gradient(90deg,rgba(255,255,255,0.8)_0_16px,transparent_16px_32px)]" />
           </div>
           <ol className="relative grid gap-10 lg:grid-cols-5 lg:gap-6">
             {prubeh.map((k, i) => (
