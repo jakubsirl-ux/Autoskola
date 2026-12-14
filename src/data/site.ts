@@ -5,6 +5,7 @@ export const kontakt = {
   telefonyInstruktoru: ["+420 773 242 528", "+420 737 350 283", "+420 724 889 808"],
   adresa: "U náměstí 711",
   mesto: "252 41 Dolní Břežany",
+  oteviraciDoba: { dny: "Pondělí, středa, neděle", cas: "18:00 do 20:00", jinak: "nebo po telefonické domluvě" },
   instagram: "https://www.instagram.com/autoskolactyrka/",
   mapaEmbed:
     "https://maps.google.com/maps?q=U%20n%C3%A1m%C4%9Bst%C3%AD%20711%2C%20Doln%C3%AD%20B%C5%99e%C5%BEany&z=16&output=embed",

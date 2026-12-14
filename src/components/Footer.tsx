@@ -48,6 +48,12 @@ export function Footer() {
               </a>
             </p>
             <p>
+              <span className="block font-semibold text-white">Otevírací doba</span>
+              {kontakt.oteviraciDoba.dny} {kontakt.oteviraciDoba.cas}
+              <br />
+              {kontakt.oteviraciDoba.jinak}
+            </p>
+            <p>
               <a href={kontakt.instagram} className="hover:text-white" target="_blank" rel="noreferrer">
                 Instagram @autoskolactyrka
               </a>

@@ -43,6 +43,18 @@ function Udaje() {
           ))}
         </div>
       </div>
+      <div className="border-l-4 border-volt bg-white/5 px-5 py-4 sm:col-span-2">
+        <p className="stitek text-volt">Otevírací doba</p>
+        <p className="mt-2 font-display text-xl font-bold">
+          {kontakt.oteviraciDoba.dny} <span className="text-volt">{kontakt.oteviraciDoba.cas}</span>
+        </p>
+        <p className="text-sm text-white/75">
+          {kontakt.oteviraciDoba.jinak.charAt(0).toUpperCase() + kontakt.oteviraciDoba.jinak.slice(1)}:{" "}
+          <a href={tel(kontakt.telefon)} className="font-semibold text-white hover:underline">
+            {kontakt.telefon}
+          </a>
+        </p>
+      </div>
     </div>
   );
 }

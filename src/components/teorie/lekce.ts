@@ -1,4 +1,4 @@
-import { cacheLife } from "next/cache";
+import { connection } from "next/server";
 
 /** Jeden termín teorie: téma 1 až 6, nebo "PP" = přednáška první pomoci */
 export type Termin = { datum: string; tema: number | "PP"; cas: string; potvrzeno: boolean };
@@ -77,17 +77,16 @@ export function zpracujTerminy(csv: string, dnes: string): Termin[] {
 export const dnesVPraze = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(new Date());
 
 /**
- * Načte termíny z Google tabulky (dokud není připojená, ze zálohy) a vrátí je spolu s dnešním datem.
- * Výsledek se drží v cache a obnovuje zhruba po 5 minutách, takže se „dnes“ posouvá s ním.
+ * Načte termíny z Google tabulky (dokud není připojená, ze zálohy) při každém zobrazení stránky,
+ * aby změny v tabulce byly vidět hned. Google sám zveřejněnou tabulku obnovuje zhruba do 5 minut.
  */
 export async function nactiTerminy(): Promise<{ terminy: Termin[]; dnes: string }> {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
+  await connection();
   const dnes = dnesVPraze();
   let csv = ZALOHA;
   if (LEKCE_CSV) {
     try {
-      const res = await fetch(LEKCE_CSV);
+      const res = await fetch(LEKCE_CSV, { cache: "no-store" });
       if (res.ok) csv = await res.text();
     } catch {
       // při výpadku Googlu zůstane záloha
