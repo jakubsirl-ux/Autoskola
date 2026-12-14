@@ -9,7 +9,8 @@ export type Termin = { datum: string; tema: number | "PP"; cas: string; potvrzen
  * Sloupce: Datum | Téma | Čas, první řádek je záhlaví.
  * Téma = číslo 1 až 6 nebo PP (první pomoc). Čas je nepovinný. Otazník kdekoli v datu = termín ještě není potvrzený.
  */
-export const LEKCE_CSV = "";
+export const LEKCE_CSV =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vTPUZzI-6ZY7ogroijvylKQXU6JbAeov2G7dPKhnLYnEYgy5KL39WyaYfwJg6BN4eQPjy9GPvkhlvtP/pub?gid=1464181690&single=true&output=csv";
 
 /** Termíny z rozvrhu, který poslala autoškola (prosinec 2026). Použijí se, dokud není připojená Google tabulka. */
 const ZALOHA = `Datum,Téma,Čas
