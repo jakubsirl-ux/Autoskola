@@ -79,8 +79,8 @@ export function Kontakt({
               <Udaje />
             </div>
           </div>
-          <div className="lg:pt-6">
-            <ContactForm vzhled="karta" />
+          <div className="flex">
+            <ContactForm vzhled="karta" vyplnit />
           </div>
         </div>
         <div className="mt-12 border-t-4 border-volt">

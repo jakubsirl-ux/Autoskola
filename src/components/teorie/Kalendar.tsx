@@ -59,7 +59,7 @@ export function KalendarTeorie({ terminy, dnes }: { terminy: Termin[]; dnes: str
   const bunky = [...Array(prvniDen).fill(null), ...Array.from({ length: pocet }, (_, n) => n + 1)];
 
   const kalendar = (
-    <div className="roh bg-ink p-5 text-white sm:p-8">
+    <div className="roh bg-ink p-4 text-white sm:p-8">
       <div className="flex items-center justify-between gap-4">
         <button
           type="button"
@@ -83,7 +83,7 @@ export function KalendarTeorie({ terminy, dnes }: { terminy: Termin[]; dnes: str
           <Sipka />
         </button>
       </div>
-      <div className="mt-6 grid grid-cols-7 gap-1 text-center sm:gap-1.5">
+      <div className="mt-5 grid grid-cols-7 gap-1 text-center sm:mt-6 sm:gap-1.5">
         {["Po", "Út", "St", "Čt", "Pá", "So", "Ne"].map((d) => (
           <span key={d} className="stitek pb-2 text-[0.65rem] tracking-[0.15em] text-white/40">
             {d}
@@ -119,7 +119,17 @@ export function KalendarTeorie({ terminy, dnes }: { terminy: Termin[]; dnes: str
               }`}
             >
               {d}
-              <span className="text-[0.6rem] opacity-80">{t.tema === "PP" ? "PP" : `téma ${t.tema}`}</span>
+              <span className="text-[0.6rem] leading-none opacity-80">
+                {t.tema === "PP" ? (
+                  "PP"
+                ) : (
+                  <>
+                    <span className="hidden sm:inline">téma </span>
+                    <span className="sm:hidden">T</span>
+                    {t.tema}
+                  </>
+                )}
+              </span>
             </button>
           );
         })}
@@ -175,7 +185,7 @@ export function KalendarTeorie({ terminy, dnes }: { terminy: Termin[]; dnes: str
       <div className="mt-4 grid items-start gap-8 lg:grid-cols-[1fr_1.15fr]">
         {kalendar}
         {vMesici.length ? (
-          <div className="divide-y divide-ink/10 border-l-[6px] border-signal bg-white px-6 sm:px-8">
+          <div className="divide-y divide-ink/10 border-l-[6px] border-signal bg-white px-5 sm:px-8">
             {vMesici.map((t, n) => {
               const { d, m: mm, den } = info(t.datum);
               const tm = tema(t);
@@ -183,8 +193,12 @@ export function KalendarTeorie({ terminy, dnes }: { terminy: Termin[]; dnes: str
                 <details key={t.datum} id={`lekce-${t.datum}`} open={n === 0 || t.datum === vybrany} className="group scroll-mt-24 py-5">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4">
                     <span>
-                      <span className="stitek block text-xs text-signal">
-                        {den} {d}. {mm}. · {cas(t)}
+                      <span className="stitek block text-xs tracking-[0.15em] text-signal sm:tracking-[0.25em]">
+                        <span className="whitespace-nowrap">
+                          {den} {d}. {mm}.
+                        </span>
+                        <span className="hidden sm:inline"> · </span>
+                        <span className="block whitespace-nowrap text-ink/50 sm:inline sm:text-signal">{cas(t)}</span>
                       </span>
                       <span className="mt-1 block font-display text-lg font-bold">
                         {tm && `${tm.cislo}. `}

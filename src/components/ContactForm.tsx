@@ -19,7 +19,16 @@ function Telefon() {
  * „vlozeny“ = bez boxu, do panelu, který už má pozadí (vstupní pole jsou bílá).
  * Odesílá přes Server Action odeslatZpravu (e-mail přes Resend).
  */
-export function ContactForm({ defaultKurz = "", vzhled = "vlozeny" }: { defaultKurz?: string; vzhled?: "karta" | "vlozeny" }) {
+export function ContactForm({
+  defaultKurz = "",
+  vzhled = "vlozeny",
+  vyplnit = false,
+}: {
+  defaultKurz?: string;
+  vzhled?: "karta" | "vlozeny";
+  /** roztáhnout formulář na výšku rodiče; pole Zpráva vyplní volné místo */
+  vyplnit?: boolean;
+}) {
   const [stav, odeslat, odesilam] = useActionState<StavFormulare, FormData>(odeslatZpravu, { stav: "nic" });
   const karta = vzhled === "karta";
   const obal = karta ? "roh bg-white text-ink shadow-sm" : "";
@@ -31,7 +40,7 @@ export function ContactForm({ defaultKurz = "", vzhled = "vlozeny" }: { defaultK
 
   if (stav.stav === "odeslano" || stav.stav === "zkusebni") {
     return (
-      <div className={`p-8 sm:p-10 ${obal}`} role="status">
+      <div className={`p-8 sm:p-10 ${obal} ${vyplnit ? "h-full w-full" : ""}`} role="status">
         <p className="font-display text-2xl font-bold">Děkujeme!</p>
         {stav.stav === "odeslano" ? (
           <p className="mt-3 text-ink/70">
@@ -48,7 +57,10 @@ export function ContactForm({ defaultKurz = "", vzhled = "vlozeny" }: { defaultK
   }
 
   return (
-    <form action={odeslat} className={`relative grid gap-4 p-6 sm:grid-cols-2 sm:p-10 ${obal}`}>
+    <form
+      action={odeslat}
+      className={`relative grid gap-4 p-6 sm:grid-cols-2 sm:p-10 ${obal} ${vyplnit ? "h-full w-full sm:grid-rows-[auto_auto_auto_1fr]" : ""}`}
+    >
       {/* past na roboty: lidé pole nevidí, roboti ho vyplní */}
       <input
         type="text"
@@ -81,9 +93,15 @@ export function ContactForm({ defaultKurz = "", vzhled = "vlozeny" }: { defaultK
           ))}
         </select>
       </label>
-      <label className="grid gap-1.5 text-sm font-semibold sm:col-span-2">
+      <label className="flex flex-col gap-1.5 text-sm font-semibold sm:col-span-2">
         Zpráva
-        <textarea name="zprava" defaultValue={h.zprava} rows={4} className={field} placeholder="Na co se chcete zeptat?" />
+        <textarea
+          name="zprava"
+          defaultValue={h.zprava}
+          rows={4}
+          className={`${field} ${vyplnit ? "flex-1 resize-none" : ""}`}
+          placeholder="Na co se chcete zeptat?"
+        />
       </label>
       {stav.stav === "chyba" && (
         <p role="alert" className="border-l-4 border-signal bg-signal/10 px-4 py-3 text-sm font-semibold text-ink sm:col-span-2">
