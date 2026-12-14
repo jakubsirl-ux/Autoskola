@@ -341,3 +341,56 @@ export const dotazy: { tema: TemaDotazu; otazka: string; odpoved: string }[] = [
   { tema: "autoskola",
     otazka: "Můžu si vybrat instruktora?", odpoved: "Ano, můžete si vybrat ze všech našich instruktorů." },
 ];
+
+/** Teoretická výuka skupiny B: rámcový plán dálkového studia (podklad od autoškoly, prosinec 2026) */
+export const teorie = {
+  cas: "18:00 do 20:00",
+  shrnuti: "Individuální studijní plán: 6 konzultací po 1,5 vyučovací hodiny.",
+  cyklus:
+    "Jeden cyklus zahrnuje 9 vyučovacích hodin konzultací. Další učivo si osvojíte samostudiem. Cyklus se v průběhu měsíce opakuje podle rozvrhu autoškoly.",
+  prvniPomoc: "Přednáška ze základů první pomoci",
+  temata: [
+    {
+      cislo: 1,
+      nazev: "Teorie jízdy a základy bezpečné jízdy",
+      popis:
+        "Role řidiče, základní principy řízení, ovládací prvky, poloha za volantem, výhled a vnímání situace. Úvod do bezpečnostních zásad a odpovědnosti řidiče.",
+      samostudium: "Nastudovat základní pojmy, ovládací prvky a úvodní kapitolu bezpečné jízdy.",
+    },
+    {
+      cislo: 2,
+      nazev: "Bezpečná jízda a úvod do pravidel provozu",
+      popis:
+        "Fyzikální základy pohybu vozidla, adheze, reakční a brzdná dráha, bezpečný odstup. Základní pravidla, povinnosti řidiče a účastníků provozu.",
+      samostudium: "Nastudovat obecná ustanovení zákona, povinnosti řidiče a základní dopravní značení.",
+    },
+    {
+      cislo: 3,
+      nazev: "Dopravní značení a řízení provozu",
+      popis:
+        "Svislé a vodorovné dopravní značky, světelné signály, pokyny policistů, přechody, železniční přejezdy a dopravní zařízení. Výklad významu v konkrétních situacích.",
+      samostudium: "Procvičit význam značek a signálů na obrazových příkladech.",
+    },
+    {
+      cislo: 4,
+      nazev: "Křižovatky a přednost v jízdě",
+      popis:
+        "Přednost v jízdě, přednost zprava, křižovatky řízené a neřízené, odbočování, změna jízdního pruhu, připojování, otáčení a couvání. Rozbor pořadí průjezdu.",
+      samostudium: "Vyřešit sadu modelových křižovatek a situačních úloh.",
+    },
+    {
+      cislo: 5,
+      nazev: "Jízdní úkony a kontrola vozidla",
+      popis:
+        "Předjíždění, objíždění, zastavení a stání, rychlost, jízda v obci, mimo obec a na dálnici, jízda za zhoršených podmínek, nehoda a povinnosti účastníků. Základní kontrola vozidla.",
+      samostudium: "Nastudovat konstrukci vozidla, pneumatiky, brzdy, osvětlení, provozní kapaliny a kontrolu před jízdou.",
+    },
+    {
+      cislo: 6,
+      nazev: "Údržba vozidla, první pomoc a opakování",
+      popis:
+        "Základní údržba a kontrola vozidla. Zabezpečení místa nehody, přivolání pomoci, základní první pomoc. Souhrnné opakování, testové otázky a rozbor chyb.",
+      samostudium: "Dokončit samostatné opakování všech tematických celků a připravit se na závěrečné přezkoušení.",
+    },
+  ],
+};

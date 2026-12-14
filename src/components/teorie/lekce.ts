@@ -1,11 +1,13 @@
 import { cacheLife } from "next/cache";
 
-export type Lekce = { datum: string; cas: string; tema: string };
+/** Jeden termín teorie: téma 1 až 6, nebo "PP" = přednáška první pomoci */
+export type Termin = { datum: string; tema: number | "PP"; cas: string; potvrzeno: boolean };
 
 /**
  * Odkaz na Google tabulku zveřejněnou jako CSV
  * (Soubor → Sdílet → Publikovat na web → CSV).
- * Sloupce: Datum | Čas | Téma, první řádek je záhlaví.
+ * Sloupce: Datum | Téma | Čas, první řádek je záhlaví.
+ * Téma = číslo 1 až 6 nebo PP (první pomoc). Čas je nepovinný. Otazník kdekoli v datu = termín ještě není potvrzený.
  */
 export const LEKCE_CSV = "";
 
@@ -52,27 +54,31 @@ function naIso(datum: string): string | null {
   return null;
 }
 
-/** Převede řádky tabulky na nejbližších 12 lekcí (od dneška v pražském čase), seřazených podle data a času */
-export function zpracujLekce(csv: string, dnes: string): Lekce[] {
-  return parseCsv(csv)
-    .slice(1)
-    .map(([datum = "", cas = "", tema = ""]) => ({ datum: naIso(datum), cas: cas.trim(), tema: tema.trim() }))
-    .filter((l): l is Lekce => !!l.datum && !!l.tema && l.datum >= dnes)
-    .sort((a, b) => (a.datum + a.cas.padStart(5, "0")).localeCompare(b.datum + b.cas.padStart(5, "0")))
-    .slice(0, 12);
+/** Převede řádky tabulky na nadcházející termíny (od dneška v pražském čase), seřazené podle data */
+export function zpracujTerminy(csv: string, dnes: string): Termin[] {
+  const terminy: Termin[] = [];
+  for (const [datum = "", tema = "", cas = ""] of parseCsv(csv).slice(1)) {
+    const iso = naIso(datum);
+    const t = tema.trim().toUpperCase();
+    const cislo = Number(t);
+    if (!iso || iso < dnes) continue;
+    if (t !== "PP" && !(Number.isInteger(cislo) && cislo >= 1 && cislo <= 6)) continue;
+    terminy.push({ datum: iso, tema: t === "PP" ? "PP" : cislo, cas: cas.trim(), potvrzeno: !datum.includes("?") });
+  }
+  return terminy.sort((a, b) => a.datum.localeCompare(b.datum));
 }
 
 export const dnesVPraze = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(new Date());
 
-/** Načte lekce z Google tabulky. Výsledek se drží v cache a obnovuje zhruba po 5 minutách. */
-export async function nactiLekce(): Promise<Lekce[]> {
+/** Načte termíny z Google tabulky. Výsledek se drží v cache a obnovuje zhruba po 5 minutách. */
+export async function nactiTerminy(): Promise<Termin[]> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
   if (!LEKCE_CSV) return [];
   try {
     const res = await fetch(LEKCE_CSV);
     if (!res.ok) return [];
-    return zpracujLekce(await res.text(), dnesVPraze());
+    return zpracujTerminy(await res.text(), dnesVPraze());
   } catch {
     return [];
   }

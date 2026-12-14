@@ -3,7 +3,6 @@ import { Dotazy } from "@/components/dotazy/Dotazy";
 import { Kontakt } from "@/components/kontakt/Kontakt";
 import { PopisKurzu } from "@/components/popis/PopisKurzu";
 import { Prubeh } from "@/components/prubeh/Prubeh";
-import { Teorie } from "@/components/teorie/Teorie";
 import { Tym } from "@/components/tym/Tym";
 import { Uvod } from "@/components/uvod/Uvod";
 
@@ -15,7 +14,6 @@ export default function Home() {
 
       {/* PRŮBĚH */}
       <Prubeh />
-      <Teorie />
 
       {/* CENÍK */}
       <Cenik />
