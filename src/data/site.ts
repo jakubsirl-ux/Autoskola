@@ -1,5 +1,8 @@
 // Veškerý obsah webu na jednom místě. Texty, ceny a kontakty upravujte tady.
 
+/** Hlavní adresa webu (doména bez www přesměrovává sem) */
+export const WEB = "https://www.autoskolactyrka.cz";
+
 export const kontakt = {
   telefon: "+420 721 080 126",
   telefonyInstruktoru: ["+420 773 242 528", "+420 737 350 283", "+420 724 889 808"],

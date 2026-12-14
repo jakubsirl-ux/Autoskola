@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { metadataStranky } from "@/data/seo";
 import { Suspense } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { KalendarTeorie } from "@/components/teorie/Kalendar";
 import { nactiTerminy } from "@/components/teorie/lekce";
 
-export const metadata: Metadata = {
-  title: "Rozvrh teorie",
-  description: "Termíny a témata teoretické výuky skupiny B v Autoškole Čtyřka. U každé lekce najdete datum, čas a téma.",
-};
+export const metadata: Metadata = metadataStranky(
+  "Rozvrh teorie",
+  "Termíny a témata teoretické výuky skupiny B v Autoškole Čtyřka. U každé lekce najdete datum, čas a téma.",
+  "/teorie",
+);
 
 /** Rozvrh se načítá při každém zobrazení, proto je v Suspense: zbytek stránky se ukáže hned */
 async function Rozvrh() {

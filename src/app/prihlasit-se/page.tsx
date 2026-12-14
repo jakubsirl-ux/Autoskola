@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { metadataStranky } from "@/data/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { Kontakt } from "@/components/kontakt/Kontakt";
@@ -6,10 +7,11 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { kontakt } from "@/data/site";
 import pobocka from "../../../public/pobocka.jpg";
 
-export const metadata: Metadata = {
-  title: "Přihlásit se",
-  description: "Jak se přihlásit do Autoškoly Čtyřka: krok za krokem, žádost ke stažení a kontakt.",
-};
+export const metadata: Metadata = metadataStranky(
+  "Přihlásit se",
+  "Jak se přihlásit do Autoškoly Čtyřka: krok za krokem, žádost ke stažení a kontakt.",
+  "/prihlasit-se",
+);
 
 const tel = `tel:${kontakt.telefon.replace(/\s/g, "")}`;
 
