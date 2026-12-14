@@ -20,7 +20,8 @@ const info = (iso: string) => {
 };
 const tema = (t: Termin) => (t.tema === "PP" ? null : teorie.temata[t.tema - 1]);
 const nazev = (t: Termin) => tema(t)?.nazev ?? teorie.prvniPomoc;
-const cas = (t: Termin) => (t.cas || teorie.cas).replace(" do ", " až ");
+/** Čas lekce z tabulky, jinak výchozí. „16:00-18:00“ i „16:00 do 18:00“ se ukáže jako „16:00 až 18:00“. */
+const cas = (t: Termin) => (t.cas || teorie.cas).replace(/\s*(?:-|–|—|\bdo\b)\s*/, " až ");
 
 function Nepotvrzeno() {
   return (
@@ -145,9 +146,6 @@ export function KalendarTeorie({ terminy, dnes }: { terminy: Termin[]; dnes: str
           <span className="h-3 w-3 ring-2 ring-inset ring-white/40" /> Dnes
         </span>
       </div>
-      <p className="mt-6 border-t border-white/10 pt-5 text-sm text-white/75">
-        Výuka probíhá vždy od <span className="font-display font-bold text-volt">{teorie.cas}</span>.
-      </p>
     </div>
   );
 

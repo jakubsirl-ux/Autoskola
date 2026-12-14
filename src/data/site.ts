@@ -345,6 +345,7 @@ export const dotazy: { tema: TemaDotazu; otazka: string; odpoved: string }[] = [
 
 /** Teoretická výuka skupiny B: rámcový plán dálkového studia (podklad od autoškoly, prosinec 2026) */
 export const teorie = {
+  /** výchozí čas lekce, když v tabulce není vyplněný */
   cas: "18:00 do 20:00",
   cyklus:
     "Jeden cyklus má 9 vyučovacích hodin v 6 lekcích. Další učivo si osvojíte samostudiem. Cyklus se v průběhu měsíce opakuje podle rozvrhu autoškoly.",
