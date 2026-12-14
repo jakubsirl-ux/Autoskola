@@ -5,6 +5,15 @@ import { useEffect, useState } from "react";
 import { kontakt, navigace } from "@/data/site";
 import { Logo } from "./Logo";
 
+function IkonaKalendare({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.25" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="15" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" strokeLinecap="square" />
+    </svg>
+  );
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -31,7 +40,7 @@ export function Header() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium text-white/80 lg:flex">
+        <nav className="hidden items-center gap-5 whitespace-nowrap text-sm font-medium text-white/80 lg:flex xl:gap-7">
           {navigace.map((n) => (
             <Link key={n.href} href={n.href} className="transition hover:text-volt">
               {n.label}
@@ -39,16 +48,21 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <a
             href={`tel:${kontakt.telefon.replace(/\s/g, "")}`}
-            className="text-sm font-semibold text-white transition hover:text-volt"
+            className="mr-2 hidden text-sm font-semibold text-white transition hover:text-volt xl:block"
           >
             {kontakt.telefon}
           </a>
+          <Link href="/teorie" className="btn btn-ghost flex items-center gap-2 whitespace-nowrap px-4 py-2.5 text-sm xl:px-5">
+            <IkonaKalendare />
+            <span className="xl:hidden">Teorie</span>
+            <span className="hidden xl:inline">Rozvrh teorie</span>
+          </Link>
           <Link
             href="/prihlasit-se"
-            className="btn btn-volt px-6 py-2.5 text-sm"
+            className="btn btn-volt whitespace-nowrap px-5 py-2.5 text-sm xl:px-6"
           >
             Přihlásit se
           </Link>
@@ -89,6 +103,15 @@ export function Header() {
               </Link>
             ))}
           </nav>
+          <p className="stitek mt-8 text-xs text-volt">Pro studenty</p>
+          <Link
+            href="/teorie"
+            onClick={() => setOpen(false)}
+            className="mt-3 flex items-center gap-3 border-b border-white/10 pb-4 font-display text-2xl font-semibold text-white"
+          >
+            <IkonaKalendare className="h-6 w-6 text-volt" />
+            Rozvrh teorie
+          </Link>
           <Link
             href="/prihlasit-se"
             onClick={() => setOpen(false)}

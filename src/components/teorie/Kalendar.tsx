@@ -8,8 +8,6 @@ const DNY = ["Neděle", "Pondělí", "Úterý", "Středa", "Čtvrtek", "Pátek",
 const MESICE = ["Leden", "Únor", "Březen", "Duben", "Květen", "Červen", "Červenec", "Srpen", "Září", "Říjen", "Listopad", "Prosinec"];
 const MESICE_2 = ["ledna", "února", "března", "dubna", "května", "června", "července", "srpna", "září", "října", "listopadu", "prosince"];
 
-export type VzhledKalendare = "seznam" | "detail" | "akordeon";
-
 const klic = (r: number, m: number) => `${r}-${String(m).padStart(2, "0")}`;
 const posun = (mes: string, o: number) => {
   const [r, m] = mes.split("-").map(Number);
@@ -40,40 +38,11 @@ function Sipka({ vlevo = false }: { vlevo?: boolean }) {
   );
 }
 
-/** Popis tématu: název, čas, popis a samostudium */
-function PopisLekce({ t, velky = false }: { t: Termin; velky?: boolean }) {
-  const tm = tema(t);
-  const { d, m, den } = info(t.datum);
-  return (
-    <div>
-      <div className="flex flex-wrap items-center gap-3">
-        <p className="stitek text-xs text-signal">
-          {den} {d}. {MESICE_2[m - 1]} · {cas(t)}
-        </p>
-        {!t.potvrzeno && <Nepotvrzeno />}
-      </div>
-      <h3 className={`mt-2 font-display font-bold ${velky ? "text-2xl sm:text-3xl" : "text-xl"}`}>
-        {tm && <span className="text-signal">{tm.cislo}. </span>}
-        {nazev(t)}
-      </h3>
-      {tm && (
-        <>
-          <p className="mt-3 leading-relaxed text-ink/70">{tm.popis}</p>
-          <p className="mt-4 border-l-4 border-volt bg-cream px-4 py-2 text-sm text-ink/80">
-            <span className="font-bold">Samostudium:</span> {tm.samostudium}
-          </p>
-        </>
-      )}
-    </div>
-  );
-}
-
 /**
- * Kalendář teorie s přepínáním měsíců. Vpravo popisy lekcí vybraného měsíce.
- * vzhled: „seznam“ = všechny lekce měsíce pod sebou, „detail“ = jedna vybraná lekce (klik na den),
- * „akordeon“ = rozbalovací lekce a měsíce jako záložky.
+ * Kalendář teorie: měsíce jako záložky, kalendář se šipkami a vpravo rozbalovací lekce vybraného měsíce
+ * (čas, téma, popis a samostudium). Klik na den výuky otevře a ukáže jeho lekci.
  */
-export function KalendarTeorie({ terminy, dnes, vzhled }: { terminy: Termin[]; dnes: string; vzhled: VzhledKalendare }) {
+export function KalendarTeorie({ terminy, dnes }: { terminy: Termin[]; dnes: string }) {
   const prvniMes = dnes.slice(0, 7);
   const posledni = terminy.at(-1)?.datum.slice(0, 7) ?? prvniMes;
   const mesice: string[] = [];
@@ -81,8 +50,7 @@ export function KalendarTeorie({ terminy, dnes, vzhled }: { terminy: Termin[]; d
 
   const [mes, setMes] = useState(prvniMes);
   const vMesici = terminy.filter((t) => t.datum.startsWith(mes));
-  const [vybrany, setVybrany] = useState<string | undefined>(terminy[0]?.datum);
-  const detail = vMesici.find((t) => t.datum === vybrany) ?? vMesici[0];
+  const [vybrany, setVybrany] = useState<string | undefined>();
   const i = mesice.indexOf(mes);
   const [r, m] = mes.split("-").map(Number);
 
@@ -137,18 +105,17 @@ export function KalendarTeorie({ terminy, dnes, vzhled }: { terminy: Termin[]; d
                 {d}
               </span>
             );
-          const aktivni = vzhled === "detail" && detail?.datum === iso;
           return (
             <button
               key={n}
               type="button"
               onClick={() => {
                 setVybrany(iso);
-                if (vzhled !== "detail") document.getElementById(`lekce-${iso}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                document.getElementById(`lekce-${iso}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
               }}
               aria-label={`${d}. ${MESICE_2[m - 1]}: ${nazev(t)}`}
               className={`skew-shape flex aspect-square flex-col items-center justify-center font-display text-sm font-bold transition ${
-                aktivni ? "bg-white text-signal" : t.potvrzeno ? "bg-signal text-white hover:brightness-110" : "bg-volt text-ink hover:brightness-110"
+                t.potvrzeno ? "bg-signal text-white hover:brightness-110" : "bg-volt text-ink hover:brightness-110"
               }`}
             >
               {d}
@@ -180,58 +147,6 @@ export function KalendarTeorie({ terminy, dnes, vzhled }: { terminy: Termin[]; d
       <p className="mt-2 text-ink/70">Zkuste jiný měsíc, nebo nám zavolejte a domluvíme se.</p>
     </div>
   );
-
-  if (vzhled === "seznam")
-    return (
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.15fr]">
-        <div className="lg:sticky lg:top-24">{kalendar}</div>
-        <div className="space-y-4">
-          {vMesici.length
-            ? vMesici.map((t) => (
-                <article key={t.datum} id={`lekce-${t.datum}`} className="roh-sm scroll-mt-24 border-l-[6px] border-signal bg-white p-6 sm:p-8">
-                  <PopisLekce t={t} />
-                </article>
-              ))
-            : prazdno}
-        </div>
-      </div>
-    );
-
-  if (vzhled === "detail")
-    return (
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_1.15fr]">
-        <div>
-          {kalendar}
-          {vMesici.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-1.5">
-              {vMesici.map((t) => {
-                const { d, m: mm } = info(t.datum);
-                const aktivni = detail?.datum === t.datum;
-                return (
-                  <button
-                    key={t.datum}
-                    type="button"
-                    onClick={() => setVybrany(t.datum)}
-                    className={`skew-shape px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wide transition ${
-                      aktivni ? "bg-signal text-white" : "bg-white text-ink/70 hover:bg-ink hover:text-white"
-                    }`}
-                  >
-                    {d}. {mm}.
-                  </button>
-                );
-              })}
-            </div>
-          )}
-        </div>
-        {detail ? (
-          <article key={detail.datum} className="roh border-l-[6px] border-signal bg-white p-8 sm:p-10">
-            <PopisLekce t={detail} velky />
-          </article>
-        ) : (
-          prazdno
-        )}
-      </div>
-    );
 
   return (
     <div>

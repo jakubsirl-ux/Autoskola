@@ -23,6 +23,11 @@ export function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/teorie" className="hover:text-white">
+                Rozvrh teorie
+              </Link>
+            </li>
+            <li>
               <Link href="/prihlasit-se" className="hover:text-white">
                 Přihlásit se
               </Link>

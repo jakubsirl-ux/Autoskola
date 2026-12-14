@@ -11,6 +11,12 @@ export type Termin = { datum: string; tema: number | "PP"; cas: string; potvrzen
  */
 export const LEKCE_CSV = "";
 
+/** Termíny z rozvrhu, který poslala autoškola (prosinec 2026). Použijí se, dokud není připojená Google tabulka. */
+const ZALOHA = `Datum,Téma,Čas
+16.12.2026,1,
+20.12.2026,2,
+23.12.2026 ??,3,`;
+
 /** Jednoduchý CSV parser: čárky, uvozovky a zalomení uvnitř uvozovek */
 function parseCsv(text: string): string[][] {
   const radky: string[][] = [];
@@ -70,16 +76,22 @@ export function zpracujTerminy(csv: string, dnes: string): Termin[] {
 
 export const dnesVPraze = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Prague" }).format(new Date());
 
-/** Načte termíny z Google tabulky. Výsledek se drží v cache a obnovuje zhruba po 5 minutách. */
-export async function nactiTerminy(): Promise<Termin[]> {
+/**
+ * Načte termíny z Google tabulky (dokud není připojená, ze zálohy) a vrátí je spolu s dnešním datem.
+ * Výsledek se drží v cache a obnovuje zhruba po 5 minutách, takže se „dnes“ posouvá s ním.
+ */
+export async function nactiTerminy(): Promise<{ terminy: Termin[]; dnes: string }> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 300, expire: 3600 });
-  if (!LEKCE_CSV) return [];
-  try {
-    const res = await fetch(LEKCE_CSV);
-    if (!res.ok) return [];
-    return zpracujTerminy(await res.text(), dnesVPraze());
-  } catch {
-    return [];
+  const dnes = dnesVPraze();
+  let csv = ZALOHA;
+  if (LEKCE_CSV) {
+    try {
+      const res = await fetch(LEKCE_CSV);
+      if (res.ok) csv = await res.text();
+    } catch {
+      // při výpadku Googlu zůstane záloha
+    }
   }
+  return { terminy: zpracujTerminy(csv, dnes), dnes };
 }
